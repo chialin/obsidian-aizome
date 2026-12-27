@@ -51,8 +51,8 @@
 
 內建的 note、tip、success、question、warning、danger、example、quote 都有各自的顏色，另外加了兩種：
 
-- `> [!morning]`：三分鐘日記早上，極淡米色底，題目琥珀色
-- `> [!evening]`：三分鐘日記晚上，極淡灰底，題目和紙藍
+- `> [!morning]`：三分鐘日記早上，琥珀色膠囊標題＋時間軸線
+- `> [!evening]`：三分鐘日記晚上，和紙藍膠囊標題＋時間軸線
 
 ## PARA
 

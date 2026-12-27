@@ -253,16 +253,34 @@ li[data-task="!"] { font-weight: 600; }
 .theme-light .callout[data-callout="quote"],
 .theme-light .callout[data-callout="cite"]     { --callout-color: 92, 107, 122; background: #ECEAE5; }
 
-/* 三分鐘日記：極淡底色，小標題小字大寫；題目用早晚的顏色（Morning 琥珀、Evening 和紙藍） */
-.callout[data-callout="morning"] { --callout-color: 138, 90, 0;  --callout-icon: lucide-sun; }
-.callout[data-callout="evening"] { --callout-color: 47, 94, 158; --callout-icon: lucide-moon; }
-.theme-light .callout[data-callout="morning"] { background: #F4EEE2; }
-.theme-light .callout[data-callout="evening"] { background: #EEEFEF; }
+/* 三分鐘日記：沒有底色；小標題是一顆淡色膠囊（Morning 琥珀、Evening 和紙藍），
+   膠囊下面一條細的時間軸線，順著早上、晚上的內容往下 */
+.callout[data-callout="morning"] { --callout-color: 138, 90, 0;  --callout-icon: lucide-sun;  --aizome-pill: #F4EEE2; }
+.callout[data-callout="evening"] { --callout-color: 47, 94, 158; --callout-icon: lucide-moon; --aizome-pill: #E6ECF5; }
+.callout[data-callout="morning"],
+.callout[data-callout="evening"] {
+  background: transparent;
+  padding: 4px 0;
+  box-shadow: none;
+}
 .callout[data-callout="morning"] .callout-title,
 .callout[data-callout="evening"] .callout-title {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  background: var(--aizome-pill);
+  border-radius: 999px;
+  padding: 2px 12px;
   font-size: 0.8em;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+.callout[data-callout="morning"] .callout-content,
+.callout[data-callout="evening"] .callout-content {
+  margin: 4px 0 0 19px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--aizome-line, #DDD6C9);
 }
 .callout[data-callout="morning"] .callout-content > ul > li::marker,
 .callout[data-callout="evening"] .callout-content > ul > li::marker { content: ""; }
