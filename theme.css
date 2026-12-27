@@ -253,7 +253,7 @@ li[data-task="!"] { font-weight: 600; }
 .theme-light .callout[data-callout="quote"],
 .theme-light .callout[data-callout="cite"]     { --callout-color: 92, 107, 122; background: #ECEAE5; }
 
-/* 三分鐘日記：沒有底色；小標題是一顆淡色膠囊（Morning 琥珀、Evening 和紙藍），
+/* 6分鐘日記：沒有底色；小標題是一顆淡色膠囊（Morning 琥珀、Evening 和紙藍），
    膠囊下面一條細的時間軸線，順著早上、晚上的內容往下 */
 .callout[data-callout="morning"] { --callout-color: 138, 90, 0;  --callout-icon: lucide-sun;  --aizome-pill: #F4EEE2; }
 .callout[data-callout="evening"] { --callout-color: 47, 94, 158; --callout-icon: lucide-moon; --aizome-pill: #E6ECF5; }
