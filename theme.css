@@ -1,6 +1,6 @@
 /* =========================================================
    Aizome 藍染 — Obsidian theme
-   v0.1.0：先做亮色。暗色版之後補（目前暗色沿用 Obsidian 預設）。
+   亮色：和紙米白；暗色：納戸（第 17 段）。
    設計稿：亮色・和紙藍・黑體
    ========================================================= */
 
@@ -154,24 +154,48 @@ body {
 }
 
 /* ---------- 6. 標籤 ---------- */
+/* 淡底標籤，統一和紙藍。想依名稱分色，裝 Aizome Tags 外掛 */
 .theme-light {
   --tag-color: var(--aizome-accent);
   --tag-background: var(--aizome-blue-soft);
   --tag-background-hover: #D7DEEA;
   --tag-border-width: 0;
-  --tag-radius: 4px;
-  --tag-padding-x: 0.45em;
-  --tag-padding-y: 0.1em;
+  --tag-radius: 12px;
+  --tag-padding-x: 10px;
+  --tag-padding-y: 4px;
 }
-/* 屬性裡的標籤：不要膠囊底，和其他屬性值左邊對齊 */
+
+/* 內文標籤：圓角 12px，前後上下多留空間 */
+.theme-light a.tag { display: inline-block; margin: 6px 8px 6px 0; line-height: 1.4; }
+.theme-light .cm-hashtag-end { margin-inline-end: 8px; }
+
+/* 屬性裡的標籤：A 純文字，沒有底色，文字和其他屬性值左邊對齊 */
+.theme-light .metadata-property-value .multi-select-container { padding-inline-start: 0; gap: 14px; }
 .theme-light .metadata-property-value .multi-select-pill {
+  display: inline-flex;
+  align-items: center;
   background: transparent;
-  border: none;
-  border-radius: 4px;
-  padding-inline-start: 0;
   color: var(--aizome-accent);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
 }
-.theme-light .metadata-property-value .multi-select-pill:hover { background: var(--aizome-blue-soft); }
+.theme-light .metadata-property-value .multi-select-pill:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.theme-light .metadata-property-value .multi-select-pill-content { padding: 0; }
+/* 刪除鈕 ×：置中、灰色，滑過變赤土 */
+.theme-light .multi-select-pill-remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 4px;
+  color: var(--aizome-muted);
+  line-height: 1;
+}
+.theme-light .multi-select-pill-remove-button svg { width: 11px; height: 11px; }
+.theme-light .multi-select-pill-remove-button:hover { color: var(--aizome-h5); }
 
 /* ---------- 7. 清單：每層換符號和顏色 ---------- */
 .theme-light { --list-marker-color: var(--aizome-accent); --list-marker-color-hover: var(--aizome-h1); }
@@ -223,6 +247,45 @@ input[type="checkbox"][data-task] { position: relative; }
 [data-task="*"] { --aizome-task-glyph: "★"; --aizome-task-color: var(--aizome-amber); }
 [data-task="i"] { --aizome-task-glyph: "i"; --aizome-task-color: var(--aizome-h2); }
 [data-task="o"] { --aizome-task-glyph: "○"; --aizome-task-color: var(--aizome-accent); }
+/* › ‹ – 這三個符號本身比較小，放大一點才看得清楚 */
+input[type="checkbox"][data-task=">"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
+input[type="checkbox"][data-task="<"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
+input[type="checkbox"][data-task="-"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
+  font-size: calc(var(--checkbox-size, 15px) * 1.35);
+  font-weight: 900;
+  padding-bottom: 1px;
+  box-sizing: border-box;
+}
+/* › ‹ 的字形本身坐得比較低（中心大約在小寫字母一半的高度），往上推一點才會在方框正中間 */
+input[type="checkbox"][data-task=">"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
+input[type="checkbox"][data-task="<"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
+  transform: translateY(-0.1em);
+}
+/* – 和 ◐ 用字的話位置會跟著字型跑，改成直接畫，才會剛好在方框正中間 */
+input[type="checkbox"][data-task="-"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
+input[type="checkbox"][data-task="/"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  padding: 0;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+}
+input[type="checkbox"][data-task="-"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
+  width: 60%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--aizome-task-color);
+}
+input[type="checkbox"][data-task="/"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  border: 1.5px solid var(--aizome-task-color);
+  background: linear-gradient(90deg, var(--aizome-task-color) 50%, transparent 50%);
+}
 /* 文字顏色 */
 li[data-task=">"], li[data-task="-"] { color: var(--aizome-muted); }
 li[data-task="-"] { text-decoration: line-through; }
@@ -376,4 +439,347 @@ li[data-task="!"] { font-weight: 600; }
 .theme-light .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="4"] {
   font-weight: 600;
   color: var(--aizome-h1);
+}
+
+/* ---------- 16. 半透明視窗也維持實底 ---------- */
+/* Obsidian 開了「半透明視窗」時，側欄和標題列會透出桌面變灰。這裡把它們塗回米色實底 */
+body.theme-light.is-translucent:not(.is-fullscreen) {
+  --titlebar-background: var(--aizome-side);
+  --titlebar-background-focused: var(--aizome-side);
+  --ribbon-background: var(--aizome-side);
+  --ribbon-background-collapsed: var(--aizome-side);
+  --tab-container-background: var(--aizome-side);
+  background-color: var(--aizome-side);
+}
+body.theme-light.is-translucent:not(.is-fullscreen) .app-container,
+body.theme-light.is-translucent:not(.is-fullscreen) .titlebar,
+body.theme-light.is-translucent:not(.is-fullscreen) .horizontal-main-container,
+body.theme-light.is-translucent:not(.is-fullscreen) .workspace,
+body.theme-light.is-translucent:not(.is-fullscreen) .workspace-ribbon,
+body.theme-light.is-translucent:not(.is-fullscreen) .workspace-split.mod-left-split,
+body.theme-light.is-translucent:not(.is-fullscreen) .workspace-split.mod-right-split,
+body.theme-light.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock .workspace-leaf,
+body.theme-light.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock .workspace-tab-header-container,
+body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
+  background-color: var(--aizome-side);
+}
+
+/* =========================================================
+   17. 暗色版：納戸（偏青綠的藍）
+   Obsidian 切到深色模式時自動套用。字和底色的對比都至少 4.5 倍。
+   標籤依名稱分色交給 Aizome Tags 外掛，這裡只設預設的和紙藍。
+   ========================================================= */
+.theme-dark {
+  /* 底色 */
+  --aizome-bg: #162A33;         /* 筆記背景 */
+  --aizome-side: #112128;       /* 側欄 */
+  --aizome-desk: #0D1A20;       /* 最外層 */
+  --aizome-line: #263E48;       /* 分隔線 */
+  --aizome-card: #1D333D;       /* 卡片（6分鐘日記） */
+  --aizome-card-line: #2D4852;
+  --aizome-text: #DEDAD1;       /* 正文（和紙白） */
+  --aizome-muted: #A39E95;      /* 次要文字 */
+  --aizome-accent: #93ADD8;     /* 強調色・內部連結 */
+
+  /* 標題 H1–H6：H1 金茶，H2 飽和藍，其他調亮 */
+  --aizome-h1: #E3B868;         /* 金茶 */
+  --aizome-hover: #B3C6EC;      /* 滑過連結時的淡藍 */
+  --aizome-h2: #6C9CF0;
+  --aizome-h3: #74BDB9;
+  --aizome-h4: #B9A2E0;
+  --aizome-h5: #E0A07C;
+  --aizome-h6: #A3B0BE;
+
+  /* 輔助色 */
+  --aizome-bold: #C7D5F0;
+  --aizome-blue-soft: #2A3F4D;
+  --aizome-blue-line: #3C5164;
+  --aizome-red: #E58A85;
+  --aizome-amber: #DDAE5C;
+  --aizome-green: #8CC084;
+  --aizome-code-bg: #24373F;
+  --aizome-code-ink: #E3A27F;
+  --aizome-highlight: #52523F;
+
+  /* Obsidian 主色（#93ADD8） */
+  --accent-h: 217;
+  --accent-s: 47%;
+  --accent-l: 71%;
+
+  --background-primary: var(--aizome-bg);
+  --background-primary-alt: var(--aizome-side);
+  --background-secondary: var(--aizome-side);
+  --background-secondary-alt: var(--aizome-desk);
+  --background-modifier-border: var(--aizome-line);
+  --text-normal: var(--aizome-text);
+  --text-muted: var(--aizome-muted);
+  --text-faint: #7E7A72;
+  --text-accent: var(--aizome-accent);
+  --text-accent-hover: var(--aizome-hover);
+  --text-on-accent: #0D1A20;
+  --interactive-accent: var(--aizome-accent);
+  --interactive-accent-hover: var(--aizome-hover);
+  --nav-item-background-active: var(--aizome-blue-soft);
+  --nav-item-color-active: var(--aizome-accent);
+
+  /* 標題 */
+  --h1-color: var(--aizome-h1); --h1-size: 1.875em; --h1-weight: 700;
+  --h2-color: var(--aizome-h2); --h2-size: 1.5em;   --h2-weight: 700;
+  --h3-color: var(--aizome-h3); --h3-size: 1.25em;  --h3-weight: 600;
+  --h4-color: var(--aizome-h4); --h4-size: 1.125em; --h4-weight: 600;
+  --h5-color: var(--aizome-h5); --h5-size: 1em;     --h5-weight: 600;
+  --h6-color: var(--aizome-h6); --h6-size: 0.875em; --h6-weight: 600;
+  --inline-title-color: var(--aizome-h1);
+
+  /* 文字樣式 */
+  --bold-color: var(--aizome-bold);
+  --italic-color: var(--aizome-h3);
+  --text-highlight-bg: var(--aizome-highlight);
+  --code-background: var(--aizome-code-bg);
+  --code-normal: var(--aizome-text);
+
+  /* 連結 */
+  --link-color: var(--aizome-accent);
+  --link-color-hover: var(--aizome-hover);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-unresolved-color: var(--aizome-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: #4E5A5E;
+  --link-external-color: var(--aizome-h2);
+  --link-external-color-hover: var(--aizome-hover);
+  --link-external-decoration: underline;
+
+  /* 標籤（預設和紙藍，跟 Aizome Tags 外掛的暗色算法一樣） */
+  --tag-color: #95A5BF;
+  --tag-color-hover: #95A5BF;
+  --tag-background: rgba(62, 92, 138, 0.22);
+  --tag-background-hover: rgba(62, 92, 138, 0.32);
+  --tag-border-width: 0;
+  --tag-radius: 12px;
+  --tag-padding-x: 10px;
+  --tag-padding-y: 4px;
+
+  /* 清單、待辦 */
+  --list-marker-color: var(--aizome-accent);
+  --list-marker-color-hover: var(--aizome-hover);
+  --indentation-guide-color: var(--aizome-line);
+  --checkbox-color: var(--aizome-accent);
+  --checkbox-color-hover: var(--aizome-hover);
+  --checkbox-border-color: var(--aizome-accent);
+  --checkbox-marker-color: #0D1A20;
+  --checkbox-radius: 4px;
+  --checklist-done-color: var(--aizome-muted);
+  --checklist-done-decoration: line-through;
+
+  /* 引用 */
+  --blockquote-border-color: var(--aizome-blue-line);
+  --blockquote-border-thickness: 3px;
+  --blockquote-color: #C9C4BA;
+  --blockquote-background-color: transparent;
+
+  /* 程式碼 */
+  --code-comment: var(--aizome-muted);
+  --code-keyword: var(--aizome-h4);
+  --code-string: var(--aizome-h3);
+  --code-value: var(--aizome-code-ink);
+  --code-function: var(--aizome-h2);
+  --code-property: var(--aizome-h1);
+  --code-tag: var(--aizome-h5);
+  --code-operator: var(--aizome-text);
+  --code-punctuation: var(--aizome-muted);
+  --code-important: var(--aizome-red);
+
+  /* 表格 */
+  --table-header-background: #253E4E;
+  --table-header-color: var(--aizome-h1);
+  --table-header-weight: 700;
+  --table-border-color: var(--aizome-line);
+  --table-row-alt-background: var(--aizome-side);
+
+  /* 分隔線、嵌入 */
+  --hr-color: var(--aizome-line);
+  --hr-thickness: 1px;
+  --embed-border-left: 1px solid var(--aizome-blue-line);
+  --embed-border-right: 1px solid var(--aizome-blue-line);
+  --embed-border-top: 1px solid var(--aizome-blue-line);
+  --embed-border-bottom: 1px solid var(--aizome-blue-line);
+  --embed-background: var(--aizome-card);
+  --embed-padding: 8px 14px;
+
+  /* 屬性 */
+  --metadata-label-text-color: var(--aizome-muted);
+  --metadata-input-text-color: var(--aizome-text);
+  --metadata-border-color: var(--aizome-line);
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 8px;
+  --metadata-padding: 10px 16px;
+}
+
+/* 標題、文字樣式 */
+.theme-dark .markdown-rendered h6,
+.theme-dark .HyperMD-header-6 { letter-spacing: 0.06em; }
+.theme-dark .markdown-rendered del,
+.theme-dark .cm-strikethrough { color: var(--aizome-muted); }
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code {
+  color: var(--aizome-code-ink);
+  border-radius: 4px;
+}
+.theme-dark .markdown-rendered mark,
+.theme-dark .cm-highlight { color: var(--aizome-text); border-radius: 3px; padding: 0 2px; }
+.theme-dark kbd {
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  border: 1px solid var(--aizome-card-line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+  background: var(--aizome-card);
+}
+
+/* 連結 */
+.theme-dark .markdown-rendered a.internal-link:not(.is-unresolved),
+.theme-dark .cm-hmd-internal-link .cm-underline {
+  border-bottom: 2px solid var(--aizome-blue-line);
+  text-decoration: none;
+}
+.theme-dark .markdown-rendered a.internal-link:not(.is-unresolved):hover,
+.theme-dark .cm-hmd-internal-link .cm-underline:hover {
+  border-bottom-color: var(--aizome-accent);
+  background: var(--aizome-blue-soft);
+  border-radius: 3px 3px 0 0;
+}
+.theme-dark .markdown-rendered a.internal-link.is-unresolved {
+  text-decoration: underline dashed #4E5A5E;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.theme-dark .markdown-rendered a.external-link {
+  text-underline-offset: 3px;
+  background-image: none;
+  padding-right: 0;
+}
+.theme-dark .markdown-rendered a.external-link::after { content: " ↗"; font-size: 0.8em; }
+
+/* 標籤：形狀跟亮色一樣 */
+.theme-dark a.tag { display: inline-block; margin: 6px 8px 6px 0; line-height: 1.4; }
+.theme-dark .cm-hashtag-end { margin-inline-end: 8px; }
+.theme-dark .metadata-property-value .multi-select-container { padding-inline-start: 0; gap: 14px; }
+.theme-dark .metadata-property-value .multi-select-pill {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--aizome-accent);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+.theme-dark .metadata-property-value .multi-select-pill:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.theme-dark .metadata-property-value .multi-select-pill-content { padding: 0; }
+.theme-dark .multi-select-pill-remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 4px;
+  color: var(--aizome-muted);
+  line-height: 1;
+}
+.theme-dark .multi-select-pill-remove-button svg { width: 11px; height: 11px; }
+.theme-dark .multi-select-pill-remove-button:hover { color: var(--aizome-h5); }
+
+/* 清單：每層換符號和顏色 */
+.theme-dark .markdown-rendered ul > li > ul > li::marker,
+.theme-dark .markdown-rendered ul ul .list-bullet::after { color: var(--aizome-h3); }
+.theme-dark .markdown-rendered ul ul ul .list-bullet::after { background-color: var(--aizome-h4); border-radius: 1px; }
+.theme-dark .markdown-rendered ul ul .list-bullet::after { background-color: transparent; box-shadow: 0 0 0 1.5px var(--aizome-h3); }
+.theme-dark .markdown-rendered ol > li::marker { color: var(--aizome-accent); font-weight: 700; }
+
+/* 引用第二層 */
+.theme-dark .markdown-rendered blockquote blockquote { border-left-color: #6A5440; }
+
+/* Callout 提示框：底色是標題色的淡淡一層 */
+.theme-dark .callout { --callout-radius: 8px; border: none; }
+.theme-dark .callout[data-callout="note"],
+.theme-dark .callout[data-callout="info"]     { --callout-color: 108, 156, 240; background: rgba(108, 156, 240, 0.14); }
+.theme-dark .callout[data-callout="tip"],
+.theme-dark .callout[data-callout="hint"]     { --callout-color: 116, 189, 185; background: rgba(116, 189, 185, 0.14); }
+.theme-dark .callout[data-callout="success"],
+.theme-dark .callout[data-callout="check"],
+.theme-dark .callout[data-callout="done"]     { --callout-color: 140, 192, 132; background: rgba(140, 192, 132, 0.14); }
+.theme-dark .callout[data-callout="question"],
+.theme-dark .callout[data-callout="help"],
+.theme-dark .callout[data-callout="faq"]      { --callout-color: 185, 162, 224; background: rgba(185, 162, 224, 0.14); }
+.theme-dark .callout[data-callout="warning"],
+.theme-dark .callout[data-callout="caution"],
+.theme-dark .callout[data-callout="attention"] { --callout-color: 221, 174, 92; background: rgba(221, 174, 92, 0.14); }
+.theme-dark .callout[data-callout="danger"],
+.theme-dark .callout[data-callout="error"],
+.theme-dark .callout[data-callout="failure"],
+.theme-dark .callout[data-callout="bug"]      { --callout-color: 229, 138, 133; background: rgba(229, 138, 133, 0.14); }
+.theme-dark .callout[data-callout="example"]  { --callout-color: 127, 166, 242; background: rgba(127, 166, 242, 0.12); }
+.theme-dark .callout[data-callout="quote"],
+.theme-dark .callout[data-callout="cite"]     { --callout-color: 163, 176, 190; background: rgba(163, 176, 190, 0.10); }
+
+/* 6分鐘日記：深色卡片＋上緣色條（早上琥珀、晚上藍），膠囊標題 */
+.theme-dark .callout[data-callout="morning"] { --callout-color: 221, 174, 92;  --aizome-pill: #3C4742; }
+.theme-dark .callout[data-callout="evening"] { --callout-color: 127, 166, 242; --aizome-pill: #273E4F; }
+.theme-dark .callout[data-callout="morning"],
+.theme-dark .callout[data-callout="evening"] {
+  background: var(--aizome-card);
+  border: 1px solid var(--aizome-card-line);
+  border-top: 3px solid rgb(var(--callout-color));
+}
+.theme-dark .callout[data-callout="morning"] .callout-content strong { color: rgb(221, 174, 92); }
+.theme-dark .callout[data-callout="evening"] .callout-content strong { color: rgb(127, 166, 242); }
+
+/* 程式碼區塊、表格、嵌入、註腳 */
+.theme-dark .markdown-rendered pre { border-radius: 8px; }
+.theme-dark .markdown-rendered tbody tr:nth-child(even) { background: var(--aizome-side); }
+.theme-dark .markdown-embed { border-radius: 8px; }
+.theme-dark .footnote-ref a, .theme-dark sup.footnote-ref { color: var(--aizome-accent); font-weight: 700; }
+.theme-dark .cm-comment, .theme-dark .markdown-rendered .comment {
+  color: var(--aizome-muted);
+  background: var(--aizome-side);
+  border-radius: 4px;
+}
+
+/* 屬性的日期 */
+.theme-dark .metadata-property[data-property-type="date"] .metadata-input-longtext,
+.theme-dark .metadata-property[data-property-type="date"] input { color: var(--aizome-accent); }
+
+/* PARA 資料夾 */
+.theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="0"],
+.theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="1"],
+.theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="2"],
+.theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="3"],
+.theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="4"] {
+  font-weight: 600;
+  color: var(--aizome-h1);
+}
+
+/* 半透明視窗也維持實底 */
+body.theme-dark.is-translucent:not(.is-fullscreen) {
+  --titlebar-background: var(--aizome-side);
+  --titlebar-background-focused: var(--aizome-side);
+  --ribbon-background: var(--aizome-side);
+  --ribbon-background-collapsed: var(--aizome-side);
+  --tab-container-background: var(--aizome-side);
+  background-color: var(--aizome-side);
+}
+body.theme-dark.is-translucent:not(.is-fullscreen) .app-container,
+body.theme-dark.is-translucent:not(.is-fullscreen) .titlebar,
+body.theme-dark.is-translucent:not(.is-fullscreen) .horizontal-main-container,
+body.theme-dark.is-translucent:not(.is-fullscreen) .workspace,
+body.theme-dark.is-translucent:not(.is-fullscreen) .workspace-ribbon,
+body.theme-dark.is-translucent:not(.is-fullscreen) .workspace-split.mod-left-split,
+body.theme-dark.is-translucent:not(.is-fullscreen) .workspace-split.mod-right-split,
+body.theme-dark.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock .workspace-leaf,
+body.theme-dark.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock .workspace-tab-header-container,
+body.theme-dark.is-translucent:not(.is-fullscreen) .status-bar {
+  background-color: var(--aizome-side);
 }
