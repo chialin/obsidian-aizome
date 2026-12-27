@@ -62,6 +62,12 @@ body {
   --font-interface-theme: "Inter", "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", system-ui, sans-serif;
   --font-monospace-theme: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --line-height-normal: 1.75;
+
+  /* 介面文字比 Obsidian 預設大一號（側欄、選單、設定頁） */
+  --font-ui-smaller: 14px;  /* 預設 12px */
+  --font-ui-small: 15px;    /* 預設 13px，側欄多半用這個 */
+  --font-ui-medium: 17px;   /* 預設 15px */
+  --font-ui-large: 22px;    /* 預設 20px */
 }
 
 /* ---------- 3. 標題 ---------- */
