@@ -159,9 +159,19 @@ body {
   --tag-background: var(--aizome-blue-soft);
   --tag-background-hover: #D7DEEA;
   --tag-border-width: 0;
-  --tag-radius: 999px;
-  --tag-padding-x: 0.6em;
+  --tag-radius: 4px;
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.1em;
 }
+/* 屬性裡的標籤：不要膠囊底，和其他屬性值左邊對齊 */
+.theme-light .metadata-property-value .multi-select-pill {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding-inline-start: 0;
+  color: var(--aizome-accent);
+}
+.theme-light .metadata-property-value .multi-select-pill:hover { background: var(--aizome-blue-soft); }
 
 /* ---------- 7. 清單：每層換符號和顏色 ---------- */
 .theme-light { --list-marker-color: var(--aizome-accent); --list-marker-color-hover: var(--aizome-h1); }
