@@ -423,13 +423,24 @@ li[data-task="!"] { font-weight: 600; }
   --metadata-label-text-color: var(--aizome-muted);
   --metadata-input-text-color: var(--aizome-text);
 }
-/* 外框只給桌面版：手機版 Obsidian 自己有卡片底，再加框會疊在一起 */
-body:not(.is-mobile) {
+/* 筆記裡的屬性外框：桌面、手機、平板同一個樣子 */
+body:not(.is-mobile),
+.is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-container {
   --metadata-border-color: var(--aizome-line);
   --metadata-border-width: 1px;
   --metadata-border-radius: 8px;
   --metadata-padding: 10px 16px;
 }
+/* 拿掉手機版 Obsidian 內建的卡片（底色、往外擴），不然會和外框疊在一起 */
+.is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-content {
+  transform: none;
+  width: auto;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+/* 手機版標題左邊沒有內距，補回來和圖示對齊 */
+.is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-properties-heading { padding: var(--size-4-1); }
 .theme-light .metadata-property[data-property-type="date"] .metadata-input-longtext,
 .theme-light .metadata-property[data-property-type="date"] input { color: var(--aizome-accent); }
 
