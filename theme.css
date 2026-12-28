@@ -422,6 +422,9 @@ li[data-task="!"] { font-weight: 600; }
 .theme-light {
   --metadata-label-text-color: var(--aizome-muted);
   --metadata-input-text-color: var(--aizome-text);
+}
+/* 外框只給桌面版：手機版 Obsidian 自己有卡片底，再加框會疊在一起 */
+body:not(.is-mobile) {
   --metadata-border-color: var(--aizome-line);
   --metadata-border-width: 1px;
   --metadata-border-radius: 8px;
@@ -611,10 +614,6 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   /* 屬性 */
   --metadata-label-text-color: var(--aizome-muted);
   --metadata-input-text-color: var(--aizome-text);
-  --metadata-border-color: var(--aizome-line);
-  --metadata-border-width: 1px;
-  --metadata-border-radius: 8px;
-  --metadata-padding: 10px 16px;
 }
 
 /* 標題、文字樣式 */
