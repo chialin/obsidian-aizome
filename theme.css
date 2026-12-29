@@ -430,6 +430,7 @@ body:not(.is-mobile),
   --metadata-border-width: 1px;
   --metadata-border-radius: 8px;
   --metadata-padding: 10px 16px;
+  --metadata-background: var(--aizome-side);
 }
 /* 拿掉手機版 Obsidian 內建的卡片（底色、往外擴），不然會和外框疊在一起 */
 .is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-content {
