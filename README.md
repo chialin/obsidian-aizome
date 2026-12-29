@@ -68,7 +68,7 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 
 - [x] Dark mode
 - [ ] 512×288 screenshot `screenshot.png`
-- [ ] Make the repo public and create a GitHub release (the tag must match `version`, with manifest.json and theme.css attached)
+- [x] Make the repo public and create a GitHub release (the tag must match `version`, with manifest.json and theme.css attached)
 
 ---
 
@@ -142,4 +142,4 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 
 - [x] 暗色版
 - [ ] 512×288 截圖 `screenshot.png`
-- [ ] repo 改公開、建 GitHub release（tag 要和 `version` 一樣，附上 manifest.json 和 theme.css）
+- [x] repo 改公開、建 GitHub release（tag 要和 `version` 一樣，附上 manifest.json 和 theme.css）
