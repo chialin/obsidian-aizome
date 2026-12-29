@@ -4,13 +4,15 @@ An Obsidian theme. This file holds the project rules for Claude and for human co
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `theme.css` | The whole theme. Plain CSS, no build step. |
-| `manifest.json` | Theme name and version, read by Obsidian. |
-| `README.md` | User documentation, in English and Traditional Chinese. |
-| `.github/workflows/release.yml` | Release workflow, run by hand. |
-| `.github/release-notes/<version>.md` | Optional release notes for a version. |
+| File                                 | Purpose                                                 |
+| ------------------------------------ | ------------------------------------------------------- |
+| `theme.css`                          | The whole theme. Plain CSS, no build step.              |
+| `manifest.json`                      | Theme name and version, read by Obsidian.               |
+| `README.md`                          | User documentation, in English and Traditional Chinese. |
+| `.github/workflows/checks.yml`       | Checks run on every pull request.                       |
+| `.github/workflows/release.yml`      | Release workflow, run by hand.                          |
+| `.github/release-notes/<version>.md` | Optional release notes for a version.                   |
+| `tests/`, `scripts/`, `package.json` | Development checks. Not part of the theme.              |
 
 ## Language
 
@@ -29,11 +31,11 @@ An Obsidian theme. This file holds the project rules for Claude and for human co
 
 Set `version` in `manifest.json` in the same pull request as the change:
 
-| Change | Bump | Example |
-| --- | --- | --- |
-| New feature | Middle number, last number back to 0 | 0.1.0 → 0.2.0 |
-| Fix | Last number | 0.1.0 → 0.1.1 |
-| Only documentation, comments or workflows | None | |
+| Change                                    | Bump                                 | Example       |
+| ----------------------------------------- | ------------------------------------ | ------------- |
+| New feature                               | Middle number, last number back to 0 | 0.1.0 → 0.2.0 |
+| Fix                                       | Last number                          | 0.1.0 → 0.1.1 |
+| Only documentation, comments or workflows | None                                 |               |
 
 If another pull request merges first and takes the same version, update from `main` and bump again.
 
@@ -44,6 +46,19 @@ If another pull request merges first and takes the same version, update from `ma
 - Use the `--aizome-*` variables for colors. Define a new color in both palettes (sections 1 and 17).
 - Prefer setting Obsidian's own CSS variables over overriding its selectors.
 - Obsidian adds its own styles on mobile under `.is-mobile`, `.is-phone` and `.is-tablet`. These can clash with desktop rules, so check them whenever you change spacing, borders or backgrounds.
+
+## Automated checks
+
+Every pull request runs these checks. Run them locally with Node 22 or later: `npm ci` once, then `npm run check`.
+
+| Command                 | Checks                                                                                                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run format:check`  | Prettier formatting. Fix with `npm run format`.                                                                                                |
+| `npm run lint`          | CSS errors, with Stylelint.                                                                                                                    |
+| `npm test`              | Every `--aizome-*` variable in use is defined in each mode, and the main text colors have at least 4.5:1 contrast.                             |
+| `npm run version:check` | `manifest.json` has a newer version when the styles in `theme.css` changed. Compares with `origin/main`; comments and formatting do not count. |
+
+When you add a text color, add its pair to `PAIRS` in `tests/palette.test.js`.
 
 ## Checks for visual changes
 
