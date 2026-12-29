@@ -67,7 +67,7 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 ## Before submitting to the community list
 
 - [x] Dark mode
-- [ ] 512×288 screenshot `screenshot.png`
+- [x] 512×288 screenshot `screenshot.png`
 - [x] Make the repo public and create a GitHub release (the tag must match `version`, with manifest.json and theme.css attached)
 
 ---
@@ -141,5 +141,5 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 ### 上架前待辦
 
 - [x] 暗色版
-- [ ] 512×288 截圖 `screenshot.png`
+- [x] 512×288 截圖 `screenshot.png`
 - [x] repo 改公開、建 GitHub release（tag 要和 `version` 一樣，附上 manifest.json 和 theme.css）
