@@ -1,7 +1,7 @@
 name: Release
 
-# 手動執行：Actions › Release › Run workflow
-# tag 用 manifest.json 的 version；說明取自 .github/release-notes/<version>.md，沒有就自動產生
+# Run manually: Actions > Release > Run workflow
+# The tag is the version in manifest.json. Notes come from .github/release-notes/<version>.md, or are generated if that file is missing
 on:
   workflow_dispatch:
 

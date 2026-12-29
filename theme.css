@@ -1,29 +1,29 @@
 /* =========================================================
-   Aizome 藍染 — Obsidian theme
-   亮色：和紙米白；暗色：納戸（第 17 段）。
-   設計稿：亮色・和紙藍・黑體
+   Aizome — an indigo-dyed Obsidian theme
+   Light: warm washi paper. Dark: nando blue (section 17).
+   Design: light, washi blue, sans-serif
    ========================================================= */
 
-/* ---------- 1. 色票 ---------- */
+/* ---------- 1. Palette ---------- */
 .theme-light {
-  /* 底色 */
-  --aizome-bg: #F7F3EC;         /* 筆記背景（米白和紙） */
-  --aizome-side: #EFEAE0;       /* 側欄 */
-  --aizome-desk: #E9E4DA;       /* 最外層 */
-  --aizome-line: #DDD6C9;       /* 分隔線 */
-  --aizome-text: #2B2A28;       /* 正文 */
-  --aizome-muted: #6B665E;      /* 次要文字 */
-  --aizome-accent: #3E5C8A;     /* 強調色・內部連結 */
+  /* Surfaces */
+  --aizome-bg: #F7F3EC;         /* Note background (warm washi) */
+  --aizome-side: #EFEAE0;       /* Sidebar */
+  --aizome-desk: #E9E4DA;       /* Outermost */
+  --aizome-line: #DDD6C9;       /* Dividers */
+  --aizome-text: #2B2A28;       /* Body text */
+  --aizome-muted: #6B665E;      /* Secondary text */
+  --aizome-accent: #3E5C8A;     /* Accent, internal links */
 
-  /* 標題 H1–H6 */
-  --aizome-h1: #1F3A68;         /* 深靛藍 */
-  --aizome-h2: #2F5E9E;         /* 和紙藍 */
-  --aizome-h3: #276E6F;         /* 青竹 */
-  --aizome-h4: #6A4C9C;         /* 藤紫 */
-  --aizome-h5: #A0522D;         /* 赤土 */
-  --aizome-h6: #5C6B7A;         /* 灰藍 */
+  /* Headings H1–H6 */
+  --aizome-h1: #1F3A68;         /* Deep indigo */
+  --aizome-h2: #2F5E9E;         /* Washi blue */
+  --aizome-h3: #276E6F;         /* Aotake (blue-green) */
+  --aizome-h4: #6A4C9C;         /* Wisteria purple */
+  --aizome-h5: #A0522D;         /* Terracotta */
+  --aizome-h6: #5C6B7A;         /* Blue-gray */
 
-  /* 輔助色 */
+  /* Supporting colors */
   --aizome-blue-soft: #E4E8F0;
   --aizome-blue-line: #C9D3E3;
   --aizome-teal-soft: #E2EFEE;
@@ -35,7 +35,7 @@
   --aizome-code-ink: #8F4826;
   --aizome-highlight: #F3E3A0;
 
-  /* Obsidian 主色（#3E5C8A） */
+  /* Obsidian accent color (#3E5C8A) */
   --accent-h: 216;
   --accent-s: 38%;
   --accent-l: 39%;
@@ -56,21 +56,21 @@
   --nav-item-color-active: var(--aizome-accent);
 }
 
-/* ---------- 2. 字體（黑體） ---------- */
+/* ---------- 2. Fonts (sans-serif) ---------- */
 body {
   --font-text-theme: "Inter", "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", system-ui, sans-serif;
   --font-interface-theme: "Inter", "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", system-ui, sans-serif;
   --font-monospace-theme: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --line-height-normal: 1.75;
 
-  /* 介面文字比 Obsidian 預設大一號（側欄、選單、設定頁） */
-  --font-ui-smaller: 14px;  /* 預設 12px */
-  --font-ui-small: 15px;    /* 預設 13px，側欄多半用這個 */
-  --font-ui-medium: 17px;   /* 預設 15px */
-  --font-ui-large: 22px;    /* 預設 20px */
+  /* Interface text is one step larger than the Obsidian default (sidebar, menus, settings) */
+  --font-ui-smaller: 14px;  /* Default 12px */
+  --font-ui-small: 15px;    /* Default 13px; used by most of the sidebar */
+  --font-ui-medium: 17px;   /* Default 15px */
+  --font-ui-large: 22px;    /* Default 20px */
 }
 
-/* ---------- 3. 標題 ---------- */
+/* ---------- 3. Headings ---------- */
 .theme-light {
   --h1-color: var(--aizome-h1); --h1-size: 1.875em; --h1-weight: 700;
   --h2-color: var(--aizome-h2); --h2-size: 1.5em;   --h2-weight: 700;
@@ -83,10 +83,10 @@ body {
 .theme-light .markdown-rendered h6,
 .theme-light .HyperMD-header-6 { letter-spacing: 0.06em; }
 
-/* ---------- 4. 文字樣式 ---------- */
+/* ---------- 4. Text styles ---------- */
 .theme-light {
-  --bold-color: var(--aizome-h1);        /* 粗體：深靛藍 */
-  --italic-color: var(--aizome-h3);      /* 斜體：青竹 */
+  --bold-color: var(--aizome-h1);        /* Bold: deep indigo */
+  --italic-color: var(--aizome-h3);      /* Italic: aotake */
   --text-highlight-bg: var(--aizome-highlight);
   --code-background: var(--aizome-code-bg);
   --code-normal: var(--aizome-text);
@@ -110,7 +110,7 @@ body {
   background: var(--aizome-bg);
 }
 
-/* ---------- 5. 連結 ---------- */
+/* ---------- 5. Links ---------- */
 .theme-light {
   --link-color: var(--aizome-accent);
   --link-color-hover: var(--aizome-h1);
@@ -124,7 +124,7 @@ body {
   --link-external-color-hover: var(--aizome-h1);
   --link-external-decoration: underline;
 }
-/* 內部連結：淡藍底線；滑過：深一點＋淡藍底 */
+/* Internal links: pale blue underline; on hover: darker, with a pale blue background */
 .theme-light .markdown-rendered a.internal-link:not(.is-unresolved),
 .theme-light .cm-hmd-internal-link .cm-underline {
   border-bottom: 2px solid var(--aizome-blue-line);
@@ -136,13 +136,13 @@ body {
   background: var(--aizome-blue-soft);
   border-radius: 3px 3px 0 0;
 }
-/* 還沒建立的筆記：灰字虛線 */
+/* Notes not created yet: gray text, dashed underline */
 .theme-light .markdown-rendered a.internal-link.is-unresolved {
   text-decoration: underline dashed #CFC7B8;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
-/* 外部連結：實線底線＋↗ */
+/* External links: solid underline plus ↗ */
 .theme-light .markdown-rendered a.external-link {
   text-underline-offset: 3px;
   background-image: none;
@@ -153,8 +153,8 @@ body {
   font-size: 0.8em;
 }
 
-/* ---------- 6. 標籤 ---------- */
-/* 淡底標籤，統一和紙藍。想依名稱分色，裝 Aizome Tags 外掛 */
+/* ---------- 6. Tags ---------- */
+/* Pale tags, all in washi blue. For colors by tag name, install the Aizome Tags plugin */
 .theme-light {
   --tag-color: var(--aizome-accent);
   --tag-background: var(--aizome-blue-soft);
@@ -165,11 +165,11 @@ body {
   --tag-padding-y: 4px;
 }
 
-/* 內文標籤：圓角 12px，前後上下多留空間 */
+/* Inline tags: 12px radius, with extra space around them */
 .theme-light a.tag { display: inline-block; margin: 6px 8px 6px 0; line-height: 1.4; }
 .theme-light .cm-hashtag-end { margin-inline-end: 8px; }
 
-/* 屬性裡的標籤：A 純文字，沒有底色，文字和其他屬性值左邊對齊 */
+/* Tags in Properties: plain text, no background, left-aligned with the other values */
 .theme-light .metadata-property-value .multi-select-container { padding-inline-start: 0; gap: 14px; }
 .theme-light .metadata-property-value .multi-select-pill {
   display: inline-flex;
@@ -183,7 +183,7 @@ body {
 }
 .theme-light .metadata-property-value .multi-select-pill:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
 .theme-light .metadata-property-value .multi-select-pill-content { padding: 0; }
-/* 刪除鈕 ×：置中、灰色，滑過變赤土 */
+/* Remove button ×: centered and gray, terracotta on hover */
 .theme-light .multi-select-pill-remove-button {
   display: inline-flex;
   align-items: center;
@@ -197,7 +197,7 @@ body {
 .theme-light .multi-select-pill-remove-button svg { width: 11px; height: 11px; }
 .theme-light .multi-select-pill-remove-button:hover { color: var(--aizome-h5); }
 
-/* ---------- 7. 清單：每層換符號和顏色 ---------- */
+/* ---------- 7. Lists: symbol and color change per level ---------- */
 .theme-light { --list-marker-color: var(--aizome-accent); --list-marker-color-hover: var(--aizome-h1); }
 .theme-light .markdown-rendered ul > li > ul > li::marker,
 .theme-light .markdown-rendered ul ul .list-bullet::after { color: var(--aizome-h3); }
@@ -206,7 +206,7 @@ body {
 .theme-light .markdown-rendered ol > li::marker { color: var(--aizome-accent); font-weight: 700; }
 .theme-light { --indentation-guide-color: var(--aizome-line); }
 
-/* ---------- 8. 待辦＋子彈筆記 ---------- */
+/* ---------- 8. Tasks and bullet journal ---------- */
 .theme-light {
   --checkbox-color: var(--aizome-accent);
   --checkbox-color-hover: var(--aizome-h1);
@@ -215,7 +215,7 @@ body {
   --checklist-done-color: var(--aizome-muted);
   --checklist-done-decoration: line-through;
 }
-/* 自訂狀態：符號直接畫在方框裡 */
+/* Custom states: the symbol is drawn inside the checkbox */
 input[type="checkbox"][data-task]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"]) {
   background: transparent;
   border-color: var(--aizome-task-color, var(--aizome-accent));
@@ -247,7 +247,7 @@ input[type="checkbox"][data-task] { position: relative; }
 [data-task="*"] { --aizome-task-glyph: "★"; --aizome-task-color: var(--aizome-amber); }
 [data-task="i"] { --aizome-task-glyph: "i"; --aizome-task-color: var(--aizome-h2); }
 [data-task="o"] { --aizome-task-glyph: "○"; --aizome-task-color: var(--aizome-accent); }
-/* › ‹ – 這三個符號本身比較小，放大一點才看得清楚 */
+/* › ‹ – are small glyphs, so enlarge them to stay legible */
 input[type="checkbox"][data-task=">"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
 input[type="checkbox"][data-task="<"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
 input[type="checkbox"][data-task="-"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
@@ -256,12 +256,12 @@ input[type="checkbox"][data-task="-"]:not([data-task=" "]):not([data-task="x"]):
   padding-bottom: 1px;
   box-sizing: border-box;
 }
-/* › ‹ 的字形本身坐得比較低（中心大約在小寫字母一半的高度），往上推一點才會在方框正中間 */
+/* › ‹ sit low in the font (centered around half the x-height), so nudge them up to center them in the box */
 input[type="checkbox"][data-task=">"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
 input[type="checkbox"][data-task="<"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
   transform: translateY(-0.1em);
 }
-/* – 和 ◐ 用字的話位置會跟著字型跑，改成直接畫，才會剛好在方框正中間 */
+/* As text, – and ◐ shift with the font, so draw them instead to keep them centered in the box */
 input[type="checkbox"][data-task="-"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after,
 input[type="checkbox"][data-task="/"]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])::after {
   content: "";
@@ -286,7 +286,7 @@ input[type="checkbox"][data-task="/"]:not([data-task=" "]):not([data-task="x"]):
   border: 1.5px solid var(--aizome-task-color);
   background: linear-gradient(90deg, var(--aizome-task-color) 50%, transparent 50%);
 }
-/* 文字顏色 */
+/* Text colors */
 li[data-task=">"], li[data-task="-"] { color: var(--aizome-muted); }
 li[data-task="-"] { text-decoration: line-through; }
 li[data-task="!"] { font-weight: 600; }
@@ -294,7 +294,7 @@ li[data-task="!"] { font-weight: 600; }
 .HyperMD-task-line[data-task="-"] { text-decoration: line-through; }
 .HyperMD-task-line[data-task="!"] { font-weight: 600; }
 
-/* ---------- 9. 引用 ---------- */
+/* ---------- 9. Blockquotes ---------- */
 .theme-light {
   --blockquote-border-color: var(--aizome-blue-line);
   --blockquote-border-thickness: 3px;
@@ -303,7 +303,7 @@ li[data-task="!"] { font-weight: 600; }
 }
 .theme-light .markdown-rendered blockquote blockquote { border-left-color: #E4C9A8; }
 
-/* ---------- 10. Callout 提示框 ---------- */
+/* ---------- 10. Callouts ---------- */
 .theme-light .callout { --callout-radius: 8px; border: none; }
 .theme-light .callout[data-callout="note"],
 .theme-light .callout[data-callout="info"]     { --callout-color: 47, 94, 158;  background: #E6ECF5; }
@@ -326,7 +326,7 @@ li[data-task="!"] { font-weight: 600; }
 .theme-light .callout[data-callout="quote"],
 .theme-light .callout[data-callout="cite"]     { --callout-color: 92, 107, 122; background: #ECEAE5; }
 
-/* 6分鐘日記：淡米色卡片＋上緣色條（Morning 琥珀、Evening 和紙藍），小標題是一顆淡色膠囊 */
+/* Six-minute journal: pale beige card with a colored top edge (Morning amber, Evening washi blue) and a pale pill heading */
 .callout[data-callout="morning"] { --callout-color: 138, 90, 0;  --callout-icon: lucide-sun;  --aizome-pill: #F4EEE2; }
 .callout[data-callout="evening"] { --callout-color: 47, 94, 158; --callout-icon: lucide-moon; --aizome-pill: #E6ECF5; }
 .callout[data-callout="morning"],
@@ -363,7 +363,7 @@ li[data-task="!"] { font-weight: 600; }
 .callout[data-callout="morning"] .callout-content strong { color: rgb(138, 90, 0); font-weight: 600; }
 .callout[data-callout="evening"] .callout-content strong { color: rgb(47, 94, 158); font-weight: 600; }
 
-/* ---------- 11. 程式碼區塊 ---------- */
+/* ---------- 11. Code blocks ---------- */
 .theme-light {
   --code-comment: var(--aizome-muted);
   --code-keyword: var(--aizome-h4);
@@ -378,7 +378,7 @@ li[data-task="!"] { font-weight: 600; }
 }
 .theme-light .markdown-rendered pre { border-radius: 8px; }
 
-/* ---------- 12. 表格 ---------- */
+/* ---------- 12. Tables ---------- */
 .theme-light {
   --table-header-background: var(--aizome-blue-soft);
   --table-header-color: var(--aizome-h1);
@@ -388,7 +388,7 @@ li[data-task="!"] { font-weight: 600; }
 }
 .theme-light .markdown-rendered tbody tr:nth-child(even) { background: var(--aizome-side); }
 
-/* ---------- 13. 分隔線、嵌入、註腳 ---------- */
+/* ---------- 13. Dividers, embeds, footnotes ---------- */
 .theme-light { --hr-color: var(--aizome-line); --hr-thickness: 1px; }
 .markdown-rendered hr { position: relative; overflow: visible; }
 .markdown-rendered hr::after {
@@ -418,12 +418,12 @@ li[data-task="!"] { font-weight: 600; }
   border-radius: 4px;
 }
 
-/* ---------- 14. 屬性 ---------- */
+/* ---------- 14. Properties ---------- */
 .theme-light {
   --metadata-label-text-color: var(--aizome-muted);
   --metadata-input-text-color: var(--aizome-text);
 }
-/* 筆記裡的屬性外框：桌面、手機、平板同一個樣子 */
+/* Properties frame in notes: the same on desktop, phone and tablet */
 body:not(.is-mobile),
 .is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-container {
   --metadata-border-color: var(--aizome-line);
@@ -432,7 +432,7 @@ body:not(.is-mobile),
   --metadata-padding: 10px 16px;
   --metadata-background: var(--aizome-side);
 }
-/* 拿掉手機版 Obsidian 內建的卡片（底色、往外擴），不然會和外框疊在一起 */
+/* Remove the built-in card on mobile (background, wider than the text), which would overlap the frame */
 .is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-content {
   transform: none;
   width: auto;
@@ -440,13 +440,13 @@ body:not(.is-mobile),
   background-color: transparent;
   border-radius: 0;
 }
-/* 手機版標題左邊沒有內距，補回來和圖示對齊 */
+/* The mobile heading has no left padding; restore it to line up with the icons */
 .is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-properties-heading { padding: var(--size-4-1); }
 .theme-light .metadata-property[data-property-type="date"] .metadata-input-longtext,
 .theme-light .metadata-property[data-property-type="date"] input { color: var(--aizome-accent); }
 
-/* ---------- 15. PARA 資料夾 ---------- */
-/* 最上層資料夾名稱以 0–4 開頭（0 Inbox、1 Projects、2 Areas、3 Resources、4 Archive）時加粗上色 */
+/* ---------- 15. PARA folders ---------- */
+/* Bold and color top-level folders whose names start with 0–4 (0 Inbox, 1 Projects, 2 Areas, 3 Resources, 4 Archive) */
 .theme-light .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="0"],
 .theme-light .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="1"],
 .theme-light .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="2"],
@@ -456,8 +456,8 @@ body:not(.is-mobile),
   color: var(--aizome-h1);
 }
 
-/* ---------- 16. 半透明視窗也維持實底 ---------- */
-/* Obsidian 開了「半透明視窗」時，側欄和標題列會透出桌面變灰。這裡把它們塗回米色實底 */
+/* ---------- 16. Keep translucent windows opaque ---------- */
+/* With "Translucent window" on, the desktop shows through the sidebar and title bar and turns them gray. Paint them solid beige again */
 body.theme-light.is-translucent:not(.is-fullscreen) {
   --titlebar-background: var(--aizome-side);
   --titlebar-background-focused: var(--aizome-side);
@@ -480,32 +480,32 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
 }
 
 /* =========================================================
-   17. 暗色版：納戸（偏青綠的藍）
-   Obsidian 切到深色模式時自動套用。字和底色的對比都至少 4.5 倍。
-   標籤依名稱分色交給 Aizome Tags 外掛，這裡只設預設的和紙藍。
+   17. Dark mode: nando (a blue leaning toward teal)
+   Applied automatically when Obsidian switches to dark mode. Text contrast is at least 4.5:1.
+   Colors by tag name are left to the Aizome Tags plugin; only the default washi blue is set here.
    ========================================================= */
 .theme-dark {
-  /* 底色 */
-  --aizome-bg: #162A33;         /* 筆記背景 */
-  --aizome-side: #112128;       /* 側欄 */
-  --aizome-desk: #0D1A20;       /* 最外層 */
-  --aizome-line: #263E48;       /* 分隔線 */
-  --aizome-card: #1D333D;       /* 卡片（6分鐘日記） */
+  /* Surfaces */
+  --aizome-bg: #162A33;         /* Note background */
+  --aizome-side: #112128;       /* Sidebar */
+  --aizome-desk: #0D1A20;       /* Outermost */
+  --aizome-line: #263E48;       /* Dividers */
+  --aizome-card: #1D333D;       /* Card (six-minute journal) */
   --aizome-card-line: #2D4852;
-  --aizome-text: #DEDAD1;       /* 正文（和紙白） */
-  --aizome-muted: #A39E95;      /* 次要文字 */
-  --aizome-accent: #93ADD8;     /* 強調色・內部連結 */
+  --aizome-text: #DEDAD1;       /* Body text (washi white) */
+  --aizome-muted: #A39E95;      /* Secondary text */
+  --aizome-accent: #93ADD8;     /* Accent, internal links */
 
-  /* 標題 H1–H6：H1 金茶，H2 飽和藍，其他調亮 */
-  --aizome-h1: #E3B868;         /* 金茶 */
-  --aizome-hover: #B3C6EC;      /* 滑過連結時的淡藍 */
+  /* Headings H1–H6: H1 golden brown, H2 saturated blue, the rest brightened */
+  --aizome-h1: #E3B868;         /* Golden brown (kincha) */
+  --aizome-hover: #B3C6EC;      /* Pale blue for hovered links */
   --aizome-h2: #6C9CF0;
   --aizome-h3: #74BDB9;
   --aizome-h4: #B9A2E0;
   --aizome-h5: #E0A07C;
   --aizome-h6: #A3B0BE;
 
-  /* 輔助色 */
+  /* Supporting colors */
   --aizome-bold: #C7D5F0;
   --aizome-blue-soft: #2A3F4D;
   --aizome-blue-line: #3C5164;
@@ -516,7 +516,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --aizome-code-ink: #E3A27F;
   --aizome-highlight: #52523F;
 
-  /* Obsidian 主色（#93ADD8） */
+  /* Obsidian accent color (#93ADD8) */
   --accent-h: 217;
   --accent-s: 47%;
   --accent-l: 71%;
@@ -537,7 +537,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --nav-item-background-active: var(--aizome-blue-soft);
   --nav-item-color-active: var(--aizome-accent);
 
-  /* 標題 */
+  /* Headings */
   --h1-color: var(--aizome-h1); --h1-size: 1.875em; --h1-weight: 700;
   --h2-color: var(--aizome-h2); --h2-size: 1.5em;   --h2-weight: 700;
   --h3-color: var(--aizome-h3); --h3-size: 1.25em;  --h3-weight: 600;
@@ -546,14 +546,14 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --h6-color: var(--aizome-h6); --h6-size: 0.875em; --h6-weight: 600;
   --inline-title-color: var(--aizome-h1);
 
-  /* 文字樣式 */
+  /* Text styles */
   --bold-color: var(--aizome-bold);
   --italic-color: var(--aizome-h3);
   --text-highlight-bg: var(--aizome-highlight);
   --code-background: var(--aizome-code-bg);
   --code-normal: var(--aizome-text);
 
-  /* 連結 */
+  /* Links */
   --link-color: var(--aizome-accent);
   --link-color-hover: var(--aizome-hover);
   --link-decoration: none;
@@ -566,7 +566,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --link-external-color-hover: var(--aizome-hover);
   --link-external-decoration: underline;
 
-  /* 標籤（預設和紙藍，跟 Aizome Tags 外掛的暗色算法一樣） */
+  /* Tags (washi blue by default, same dark-mode formula as the Aizome Tags plugin) */
   --tag-color: #95A5BF;
   --tag-color-hover: #95A5BF;
   --tag-background: rgba(62, 92, 138, 0.22);
@@ -576,7 +576,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --tag-padding-x: 10px;
   --tag-padding-y: 4px;
 
-  /* 清單、待辦 */
+  /* Lists, tasks */
   --list-marker-color: var(--aizome-accent);
   --list-marker-color-hover: var(--aizome-hover);
   --indentation-guide-color: var(--aizome-line);
@@ -588,13 +588,13 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --checklist-done-color: var(--aizome-muted);
   --checklist-done-decoration: line-through;
 
-  /* 引用 */
+  /* Blockquotes */
   --blockquote-border-color: var(--aizome-blue-line);
   --blockquote-border-thickness: 3px;
   --blockquote-color: #C9C4BA;
   --blockquote-background-color: transparent;
 
-  /* 程式碼 */
+  /* Code */
   --code-comment: var(--aizome-muted);
   --code-keyword: var(--aizome-h4);
   --code-string: var(--aizome-h3);
@@ -606,14 +606,14 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --code-punctuation: var(--aizome-muted);
   --code-important: var(--aizome-red);
 
-  /* 表格 */
+  /* Tables */
   --table-header-background: #253E4E;
   --table-header-color: var(--aizome-h1);
   --table-header-weight: 700;
   --table-border-color: var(--aizome-line);
   --table-row-alt-background: var(--aizome-side);
 
-  /* 分隔線、嵌入 */
+  /* Dividers, embeds */
   --hr-color: var(--aizome-line);
   --hr-thickness: 1px;
   --embed-border-left: 1px solid var(--aizome-blue-line);
@@ -623,12 +623,12 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --embed-background: var(--aizome-card);
   --embed-padding: 8px 14px;
 
-  /* 屬性 */
+  /* Properties */
   --metadata-label-text-color: var(--aizome-muted);
   --metadata-input-text-color: var(--aizome-text);
 }
 
-/* 標題、文字樣式 */
+/* Headings, text styles */
 .theme-dark .markdown-rendered h6,
 .theme-dark .HyperMD-header-6 { letter-spacing: 0.06em; }
 .theme-dark .markdown-rendered del,
@@ -650,7 +650,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   background: var(--aizome-card);
 }
 
-/* 連結 */
+/* Links */
 .theme-dark .markdown-rendered a.internal-link:not(.is-unresolved),
 .theme-dark .cm-hmd-internal-link .cm-underline {
   border-bottom: 2px solid var(--aizome-blue-line);
@@ -674,7 +674,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
 }
 .theme-dark .markdown-rendered a.external-link::after { content: " ↗"; font-size: 0.8em; }
 
-/* 標籤：形狀跟亮色一樣 */
+/* Tags: same shape as light mode */
 .theme-dark a.tag { display: inline-block; margin: 6px 8px 6px 0; line-height: 1.4; }
 .theme-dark .cm-hashtag-end { margin-inline-end: 8px; }
 .theme-dark .metadata-property-value .multi-select-container { padding-inline-start: 0; gap: 14px; }
@@ -703,17 +703,17 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
 .theme-dark .multi-select-pill-remove-button svg { width: 11px; height: 11px; }
 .theme-dark .multi-select-pill-remove-button:hover { color: var(--aizome-h5); }
 
-/* 清單：每層換符號和顏色 */
+/* Lists: symbol and color change per level */
 .theme-dark .markdown-rendered ul > li > ul > li::marker,
 .theme-dark .markdown-rendered ul ul .list-bullet::after { color: var(--aizome-h3); }
 .theme-dark .markdown-rendered ul ul ul .list-bullet::after { background-color: var(--aizome-h4); border-radius: 1px; }
 .theme-dark .markdown-rendered ul ul .list-bullet::after { background-color: transparent; box-shadow: 0 0 0 1.5px var(--aizome-h3); }
 .theme-dark .markdown-rendered ol > li::marker { color: var(--aizome-accent); font-weight: 700; }
 
-/* 引用第二層 */
+/* Second-level blockquotes */
 .theme-dark .markdown-rendered blockquote blockquote { border-left-color: #6A5440; }
 
-/* Callout 提示框：底色是標題色的淡淡一層 */
+/* Callouts: background is a faint tint of the title color */
 .theme-dark .callout { --callout-radius: 8px; border: none; }
 .theme-dark .callout[data-callout="note"],
 .theme-dark .callout[data-callout="info"]     { --callout-color: 108, 156, 240; background: rgba(108, 156, 240, 0.14); }
@@ -736,7 +736,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
 .theme-dark .callout[data-callout="quote"],
 .theme-dark .callout[data-callout="cite"]     { --callout-color: 163, 176, 190; background: rgba(163, 176, 190, 0.10); }
 
-/* 6分鐘日記：深色卡片＋上緣色條（早上琥珀、晚上藍），膠囊標題 */
+/* Six-minute journal: dark card with a colored top edge (morning amber, evening blue) and a pill heading */
 .theme-dark .callout[data-callout="morning"] { --callout-color: 221, 174, 92;  --aizome-pill: #3C4742; }
 .theme-dark .callout[data-callout="evening"] { --callout-color: 127, 166, 242; --aizome-pill: #273E4F; }
 .theme-dark .callout[data-callout="morning"],
@@ -748,7 +748,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
 .theme-dark .callout[data-callout="morning"] .callout-content strong { color: rgb(221, 174, 92); }
 .theme-dark .callout[data-callout="evening"] .callout-content strong { color: rgb(127, 166, 242); }
 
-/* 程式碼區塊、表格、嵌入、註腳 */
+/* Code blocks, tables, embeds, footnotes */
 .theme-dark .markdown-rendered pre { border-radius: 8px; }
 .theme-dark .markdown-rendered tbody tr:nth-child(even) { background: var(--aizome-side); }
 .theme-dark .markdown-embed { border-radius: 8px; }
@@ -759,11 +759,11 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   border-radius: 4px;
 }
 
-/* 屬性的日期 */
+/* Dates in Properties */
 .theme-dark .metadata-property[data-property-type="date"] .metadata-input-longtext,
 .theme-dark .metadata-property[data-property-type="date"] input { color: var(--aizome-accent); }
 
-/* PARA 資料夾 */
+/* PARA folders */
 .theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="0"],
 .theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="1"],
 .theme-dark .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title[data-path^="2"],
@@ -773,7 +773,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   color: var(--aizome-h1);
 }
 
-/* 半透明視窗也維持實底 */
+/* Keep translucent windows opaque */
 body.theme-dark.is-translucent:not(.is-fullscreen) {
   --titlebar-background: var(--aizome-side);
   --titlebar-background-focused: var(--aizome-side);
