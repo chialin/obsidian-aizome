@@ -14,18 +14,18 @@ An Obsidian theme with an off-white washi paper background, indigo-dyed (aizome)
 
 ## Colors
 
-| Use | Color |
-| --- | --- |
-| H1 deep indigo | `#1F3A68` |
-| H2 washi blue | `#2F5E9E` |
-| H3 bamboo | `#276E6F` |
-| H4 wisteria | `#6A4C9C` |
-| H5 terracotta | `#A0522D` |
-| H6 gray blue | `#5C6B7A` |
+| Use                    | Color     |
+| ---------------------- | --------- |
+| H1 deep indigo         | `#1F3A68` |
+| H2 washi blue          | `#2F5E9E` |
+| H3 bamboo              | `#276E6F` |
+| H4 wisteria            | `#6A4C9C` |
+| H5 terracotta          | `#A0522D` |
+| H6 gray blue           | `#5C6B7A` |
 | Accent, internal links | `#3E5C8A` |
-| External links | `#2F5E9E` |
-| Body text | `#2B2A28` |
-| Background | `#F7F3EC` |
+| External links         | `#2F5E9E` |
+| Body text              | `#2B2A28` |
+| Background             | `#F7F3EC` |
 
 ## Interface font size
 
@@ -39,19 +39,19 @@ Rounded tags with a light background, all in washi blue; tags in Properties are 
 
 Replace the space inside a task's brackets with one of these:
 
-| Syntax | Meaning |
-| --- | --- |
-| `- [ ]` | Task |
-| `- [x]` | Done |
-| `- [/]` | In progress |
-| `- [>]` | Moved to tomorrow |
+| Syntax  | Meaning             |
+| ------- | ------------------- |
+| `- [ ]` | Task                |
+| `- [x]` | Done                |
+| `- [/]` | In progress         |
+| `- [>]` | Moved to tomorrow   |
 | `- [<]` | Scheduled for later |
-| `- [-]` | Cancelled |
-| `- [!]` | Important |
-| `- [?]` | To confirm |
-| `- [*]` | Star |
-| `- [i]` | Info |
-| `- [o]` | Event |
+| `- [-]` | Cancelled           |
+| `- [!]` | Important           |
+| `- [?]` | To confirm          |
+| `- [*]` | Star                |
+| `- [i]` | Info                |
+| `- [o]` | Event               |
 
 ## Callouts
 
@@ -88,18 +88,18 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 
 ### 顏色
 
-| 用途 | 顏色 |
-| --- | --- |
-| H1 深靛藍 | `#1F3A68` |
-| H2 和紙藍 | `#2F5E9E` |
-| H3 青竹 | `#276E6F` |
-| H4 藤紫 | `#6A4C9C` |
-| H5 赤土 | `#A0522D` |
-| H6 灰藍 | `#5C6B7A` |
+| 用途             | 顏色      |
+| ---------------- | --------- |
+| H1 深靛藍        | `#1F3A68` |
+| H2 和紙藍        | `#2F5E9E` |
+| H3 青竹          | `#276E6F` |
+| H4 藤紫          | `#6A4C9C` |
+| H5 赤土          | `#A0522D` |
+| H6 灰藍          | `#5C6B7A` |
 | 強調色、內部連結 | `#3E5C8A` |
-| 外部連結 | `#2F5E9E` |
-| 正文 | `#2B2A28` |
-| 背景 | `#F7F3EC` |
+| 外部連結         | `#2F5E9E` |
+| 正文             | `#2B2A28` |
+| 背景             | `#F7F3EC` |
 
 ### 介面字體
 
@@ -113,19 +113,19 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 
 把待辦方括號裡的空格換成下面的字：
 
-| 寫法 | 意思 |
-| --- | --- |
-| `- [ ]` | 任務 |
-| `- [x]` | 完成 |
-| `- [/]` | 進行中 |
+| 寫法    | 意思     |
+| ------- | -------- |
+| `- [ ]` | 任務     |
+| `- [x]` | 完成     |
+| `- [/]` | 進行中   |
 | `- [>]` | 移到明天 |
 | `- [<]` | 排到之後 |
-| `- [-]` | 取消 |
-| `- [!]` | 重要 |
-| `- [?]` | 待確認 |
-| `- [*]` | 星號 |
-| `- [i]` | 資訊 |
-| `- [o]` | 事件 |
+| `- [-]` | 取消     |
+| `- [!]` | 重要     |
+| `- [?]` | 待確認   |
+| `- [*]` | 星號     |
+| `- [i]` | 資訊     |
+| `- [o]` | 事件     |
 
 ### 提示框
 
