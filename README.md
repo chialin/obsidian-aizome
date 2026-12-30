@@ -60,9 +60,13 @@ The built-in note, tip, success, question, warning, danger, example and quote ca
 - `> [!morning]`: six-minute journal, morning, with an amber pill heading and a timeline line
 - `> [!evening]`: six-minute journal, evening, with a washi blue pill heading and a timeline line
 
-## PARA
+## File explorer and PARA
 
-When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 Resources`, `4 Archive`), their names are bold and colored.
+Each top-level folder is a card with a tinted title and a colored line on top. The folder name stays in view while you scroll through its files.
+
+When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 Resources`, `4 Archive`), each gets its own color. Other folders are blue-gray.
+
+On desktop, the sidebars and the note are rounded panels.
 
 ## Before submitting to the community list
 
@@ -134,9 +138,13 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 - `> [!morning]`：6分鐘日記早上，琥珀色膠囊標題＋時間軸線
 - `> [!evening]`：6分鐘日記晚上，和紙藍膠囊標題＋時間軸線
 
-### PARA
+### 檔案列表與 PARA
 
-最上層資料夾用 0–4 開頭命名（`0 Inbox`、`1 Projects`、`2 Areas`、`3 Resources`、`4 Archive`）時，資料夾名稱會加粗上色。
+每個最上層資料夾是一張卡片，標題有淡彩底色，頂端有一條色線。捲動時，資料夾名稱會固定在頂端。
+
+最上層資料夾用 0–4 開頭命名（`0 Inbox`、`1 Projects`、`2 Areas`、`3 Resources`、`4 Archive`）時，各有自己的顏色，其他資料夾是灰藍色。
+
+桌面版的左右側欄和筆記區是圓角面板。
 
 ### 上架前待辦
 

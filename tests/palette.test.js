@@ -16,6 +16,9 @@ const PAIRS = [
   ["accent", "side"],
   ["code-ink", "code-bg"],
   ["text", "highlight"],
+  ["text", "card"],
+  ["muted", "card"],
+  ...["0", "1", "2", "3", "4", "other"].map((n) => ["text", `folder-${n}`]),
 ];
 
 function readPalette(mode) {
