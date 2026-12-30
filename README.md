@@ -4,13 +4,13 @@ English | [繁體中文](#繁體中文)
 
 ![Aizome in light mode and dark mode](screenshot.png)
 
-An Obsidian theme with an off-white washi paper background, indigo-dyed (aizome) colors and a sans-serif font. Each heading level H1–H6 has its own color, and it supports bullet journal symbols and the six-minute journal.
+An Obsidian theme with backgrounds inspired by dip-dyed indigo cloth (aizome) and a sans-serif font. On desktop, the window deepens from top to bottom, as if dipped in the vat. Each heading level H1–H6 has its own color, and it supports bullet journal symbols and the six-minute journal.
 
-> Light and dark modes are both included. Dark mode uses a nando (teal-leaning deep blue) background and switches automatically when Obsidian is in dark mode.
+> Light and dark modes are both included. Dark mode uses a nando (teal-leaning deep blue) gradient and switches automatically when Obsidian is in dark mode.
 
 ## Highlights
 
-- **Traditional Japanese colors:** indigo, bamboo, wisteria and terracotta on washi paper by day, nando blue by night. Each heading level H1–H6 has its own color.
+- **Traditional Japanese colors:** indigo, bamboo, wisteria and terracotta on pale indigo by day, nando blue by night. Each heading level H1–H6 has its own color.
 - **Made for a daily journal:** 11 bullet journal symbols, plus morning and evening callouts for the six-minute journal.
 - **PARA folders:** top-level folders are cards, colored by their number from 0 to 4.
 - **Two companion plugins:** insert blocks by typing `/`, and color tags by your own rules. Both are optional.
@@ -35,10 +35,10 @@ An Obsidian theme with an off-white washi paper background, indigo-dyed (aizome)
 | H4                     | wisteria `#6A4C9C`    | wisteria `#B9A2E0`     |
 | H5                     | terracotta `#A0522D`  | terracotta `#E0A07C`   |
 | H6                     | gray blue `#5C6B7A`   | gray blue `#A3B0BE`    |
-| Accent, internal links | `#3E5C8A`             | `#93ADD8`              |
+| Accent, internal links | `#2A4F84`             | `#93ADD8`              |
 | External links         | `#2F5E9E`             | `#6C9CF0`              |
-| Body text              | `#2B2A28`             | `#DEDAD1`              |
-| Background             | `#F7F3EC`             | `#162A33`              |
+| Body text              | `#1F2B38`             | `#DEDAD1`              |
+| Note background        | `#F8FBFB`             | `#162A33`              |
 
 ## Interface font size
 
@@ -85,7 +85,7 @@ Each top-level folder is a card with a tinted title and a colored line on top. T
 
 When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 Resources`, `4 Archive`), each gets its own color. Other folders are blue-gray.
 
-On desktop, the sidebars and the note are rounded panels.
+On desktop, the sidebars and the note are rounded panels on a dip-dyed gradient. On phones and tablets, the slide-out sidebars have the gradient.
 
 ## Companion plugins
 
@@ -124,13 +124,13 @@ Its repo also has daily note templates in English and Chinese.
 
 ![Aizome 的亮色與暗色模式](screenshot.png)
 
-給 Obsidian 用的 theme。米白和紙底、藍染色系、黑體字，H1–H6 每一級一個顏色，支援子彈筆記符號和6分鐘日記。
+給 Obsidian 用的 theme。背景取自浸染的藍布，配黑體字，桌面版的視窗由上到下越染越深。H1–H6 每一級一個顏色，支援子彈筆記符號和6分鐘日記。
 
-> 亮色和暗色都有。暗色用納戸（偏青綠的深藍）底，Obsidian 切到深色模式時自動換。
+> 亮色和暗色都有。暗色用納戸（偏青綠的深藍）漸層，Obsidian 切到深色模式時自動換。
 
 ### 特色
 
-- **日本傳統色：** 白天是和紙底配靛藍、青竹、藤紫、赤土，晚上是納戸藍。H1–H6 每一級一個顏色。
+- **日本傳統色：** 白天是淺藍底配靛藍、青竹、藤紫、赤土，晚上是納戸藍。H1–H6 每一級一個顏色。
 - **為每天的日記設計：** 11 個子彈筆記符號，加上6分鐘日記的早上和晚上提示框。
 - **PARA 資料夾：** 最上層資料夾是卡片，照開頭數字 0–4 分顏色。
 - **兩個搭配的外掛：** 打 `/` 插入內容、照自己的規則幫標籤上色。不裝也能用 theme。
@@ -155,10 +155,10 @@ Its repo also has daily note templates in English and Chinese.
 | H4               | 藤紫 `#6A4C9C`   | 藤紫 `#B9A2E0`   |
 | H5               | 赤土 `#A0522D`   | 赤土 `#E0A07C`   |
 | H6               | 灰藍 `#5C6B7A`   | 灰藍 `#A3B0BE`   |
-| 強調色、內部連結 | `#3E5C8A`        | `#93ADD8`        |
+| 強調色、內部連結 | `#2A4F84`        | `#93ADD8`        |
 | 外部連結         | `#2F5E9E`        | `#6C9CF0`        |
-| 正文             | `#2B2A28`        | `#DEDAD1`        |
-| 背景             | `#F7F3EC`        | `#162A33`        |
+| 正文             | `#1F2B38`        | `#DEDAD1`        |
+| 筆記背景         | `#F8FBFB`        | `#162A33`        |
 
 ### 介面字體
 
@@ -205,7 +205,7 @@ Its repo also has daily note templates in English and Chinese.
 
 最上層資料夾用 0–4 開頭命名（`0 Inbox`、`1 Projects`、`2 Areas`、`3 Resources`、`4 Archive`）時，各有自己的顏色，其他資料夾是灰藍色。
 
-桌面版的左右側欄和筆記區是圓角面板。
+桌面版的左右側欄和筆記區是圓角面板，底下是藍染漸層。手機和平板的漸層在滑出的側欄。
 
 ### 搭配的外掛
 

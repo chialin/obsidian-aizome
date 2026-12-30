@@ -16,6 +16,10 @@ const PAIRS = [
   ["accent", "side"],
   ["code-ink", "code-bg"],
   ["text", "highlight"],
+  ...["text", "gradient-text", "accent"].flatMap((name) => [
+    [name, "drawer-top"],
+    [name, "drawer-bottom"],
+  ]),
   ["text", "card"],
   ["muted", "card"],
   ...["0", "1", "2", "3", "4", "other"].map((n) => ["text", `folder-${n}`]),
@@ -42,6 +46,15 @@ root.walkDecls(/^--aizome-/, (decl) => {
     localVariables.add(decl.prop);
   }
 });
+
+// Text on the desktop gradients has to pass on every color stop
+const GRADIENT_PAIRS = [
+  ["gradient-text", "desk-gradient"],
+  ["text", "desk-gradient"],
+  ["gradient-text", "side-gradient"],
+  ["text", "side-gradient"],
+  ["accent", "side-gradient"],
+];
 
 function luminance(hex) {
   assert.match(hex ?? "", /^#[0-9a-f]{6}$/i, "expected a six-digit hex color");
@@ -85,6 +98,22 @@ for (const mode of MODES) {
         palettes[mode].get(`--aizome-${background}`),
       );
       assert.ok(ratio >= MIN_CONTRAST, `contrast is ${ratio.toFixed(2)}:1`);
+    });
+  }
+
+  for (const [text, gradient] of GRADIENT_PAIRS) {
+    test(`${mode}: ${text} on ${gradient} has at least ${MIN_CONTRAST}:1 contrast`, () => {
+      const stops =
+        palettes[mode].get(`--aizome-${gradient}`)?.match(/#[0-9a-f]{6}/gi) ??
+        [];
+      assert.ok(stops.length > 1, "expected a gradient with hex color stops");
+      for (const stop of stops) {
+        const ratio = contrast(palettes[mode].get(`--aizome-${text}`), stop);
+        assert.ok(
+          ratio >= MIN_CONTRAST,
+          `contrast on ${stop} is ${ratio.toFixed(2)}:1`,
+        );
+      }
     });
   }
 }
