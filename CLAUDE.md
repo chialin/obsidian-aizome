@@ -10,6 +10,7 @@ An Obsidian theme. This file holds the project rules for Claude and for human co
 | `manifest.json`                      | Theme name and version, read by Obsidian.                 |
 | `README.md`                          | User documentation, in English and Traditional Chinese.   |
 | `screenshot.png`                     | Preview for the Obsidian theme directory, 512×288 pixels. |
+| `docs/images/`                       | Images shown in `README.md`.                              |
 | `.github/workflows/checks.yml`       | Checks run on every pull request.                         |
 | `.github/workflows/release.yml`      | Release workflow, run by hand.                            |
 | `.github/release-notes/<version>.md` | Optional release notes for a version.                     |

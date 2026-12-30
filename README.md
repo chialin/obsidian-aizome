@@ -2,30 +2,43 @@
 
 English | [繁體中文](#繁體中文)
 
+![Aizome in light mode and dark mode](screenshot.png)
+
 An Obsidian theme with an off-white washi paper background, indigo-dyed (aizome) colors and a sans-serif font. Each heading level H1–H6 has its own color, and it supports bullet journal symbols and the six-minute journal.
 
 > Light and dark modes are both included. Dark mode uses a nando (teal-leaning deep blue) background and switches automatically when Obsidian is in dark mode.
+
+## Highlights
+
+- **Traditional Japanese colors:** indigo, bamboo, wisteria and terracotta on washi paper by day, nando blue by night. Each heading level H1–H6 has its own color.
+- **Made for a daily journal:** 11 bullet journal symbols, plus morning and evening callouts for the six-minute journal.
+- **PARA folders:** top-level folders are cards, colored by their number from 0 to 4.
+- **Two companion plugins:** insert blocks by typing `/`, and color tags by your own rules. Both are optional.
+- **Chinese and English:** the font list includes Traditional Chinese fonts, and this page is in both languages.
+- **Small and offline:** one plain CSS file that loads nothing from the internet.
 
 ## Install
 
 1. Copy `manifest.json` and `theme.css` from this repo into your vault's `.obsidian/themes/Aizome/` folder (the folder name must match `name` in the manifest).
 2. Open Obsidian › Settings › Appearance › Themes and choose Aizome.
-3. For insert commands like /tip and /morning, also install the [aizome-callouts](https://github.com/chialin/aizome-callouts) plugin.
+3. If you like, add the two [companion plugins](#companion-plugins).
 
 ## Colors
 
-| Use                    | Color     |
-| ---------------------- | --------- |
-| H1 deep indigo         | `#1F3A68` |
-| H2 washi blue          | `#2F5E9E` |
-| H3 bamboo              | `#276E6F` |
-| H4 wisteria            | `#6A4C9C` |
-| H5 terracotta          | `#A0522D` |
-| H6 gray blue           | `#5C6B7A` |
-| Accent, internal links | `#3E5C8A` |
-| External links         | `#2F5E9E` |
-| Body text              | `#2B2A28` |
-| Background             | `#F7F3EC` |
+![H1 to H6 heading colors in light and dark mode](docs/images/heading-colors.png)
+
+| Use                    | Light                 | Dark                   |
+| ---------------------- | --------------------- | ---------------------- |
+| H1                     | deep indigo `#1F3A68` | golden brown `#E3B868` |
+| H2                     | washi blue `#2F5E9E`  | washi blue `#6C9CF0`   |
+| H3                     | bamboo `#276E6F`      | bamboo `#74BDB9`       |
+| H4                     | wisteria `#6A4C9C`    | wisteria `#B9A2E0`     |
+| H5                     | terracotta `#A0522D`  | terracotta `#E0A07C`   |
+| H6                     | gray blue `#5C6B7A`   | gray blue `#A3B0BE`    |
+| Accent, internal links | `#3E5C8A`             | `#93ADD8`              |
+| External links         | `#2F5E9E`             | `#6C9CF0`              |
+| Body text              | `#2B2A28`             | `#DEDAD1`              |
+| Background             | `#F7F3EC`             | `#162A33`              |
 
 ## Interface font size
 
@@ -33,9 +46,11 @@ The sidebar, menus and settings use text one size larger than Obsidian's default
 
 ## Tags
 
-Rounded tags with a light background, all in washi blue; tags in Properties are plain text. To color tags by name, install the [Aizome Tags](https://github.com/chialin/aizome-tags) plugin and set your own rules in its settings.
+Rounded tags with a light background, all in washi blue; tags in Properties are plain text. To color tags by name, add the [Aizome Tags](#companion-plugins) plugin.
 
 ## Bullet journal
+
+![Bullet journal symbols in light and dark mode](docs/images/bullet-journal.png)
 
 Replace the space inside a task's brackets with one of these:
 
@@ -55,10 +70,14 @@ Replace the space inside a task's brackets with one of these:
 
 ## Callouts
 
+![The eight callout types in light and dark mode](docs/images/callouts.png)
+
 The built-in note, tip, success, question, warning, danger, example and quote callouts each have their own color, plus two more:
 
 - `> [!morning]`: six-minute journal, morning, with an amber pill heading and a timeline line
 - `> [!evening]`: six-minute journal, evening, with a washi blue pill heading and a timeline line
+
+![Morning and evening callouts in light and dark mode](docs/images/six-minute-journal.png)
 
 ## File explorer and PARA
 
@@ -68,11 +87,34 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 
 On desktop, the sidebars and the note are rounded panels.
 
-## Before submitting to the community list
+## Companion plugins
 
-- [x] Dark mode
-- [x] 512×288 screenshot `screenshot.png`
-- [x] Make the repo public and create a GitHub release (the tag must match `version`, with manifest.json and theme.css attached)
+Both work without the theme too. Install them from their GitHub release pages.
+
+### Aizome Callouts
+
+[Aizome Callouts](https://github.com/chialin/aizome-callouts) adds commands to Obsidian's `/` menu. Turn on Slash commands in Settings › Core plugins first.
+
+| Command                                                                        | Inserts                                              |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | A callout                                            |
+| `/bujo`                                                                        | A Quick Log heading and a to-do line                 |
+| `/morning` `/evening`                                                          | The six-minute journal, with its questions filled in |
+| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | A pair of style markers                              |
+
+Obsidian has commands with some of the same names and lists them first, so pick the entry that starts with "Aizome Callouts". To wrap selected text, run the command from a hotkey or the command palette, because typing `/` replaces the selection.
+
+Its repo also has daily note templates in English and Chinese.
+
+### Aizome Tags
+
+![Tags colored by rules in light and dark mode](docs/images/tags.png)
+
+[Aizome Tags](https://github.com/chialin/aizome-tags) colors tags by rules you set, such as "starts with `project`" or "contains `idea`". The colors apply in notes, in the editor and in Properties. Pick from eight swatches or use any color; dark mode shades are worked out for you.
+
+## License
+
+[MIT](LICENSE). Made with help from [Claude](https://claude.com).
 
 ---
 
@@ -80,30 +122,43 @@ On desktop, the sidebars and the note are rounded panels.
 
 [English](#aizome-藍染) | 繁體中文
 
+![Aizome 的亮色與暗色模式](screenshot.png)
+
 給 Obsidian 用的 theme。米白和紙底、藍染色系、黑體字，H1–H6 每一級一個顏色，支援子彈筆記符號和6分鐘日記。
 
 > 亮色和暗色都有。暗色用納戸（偏青綠的深藍）底，Obsidian 切到深色模式時自動換。
 
-### 安裝（自己用）
+### 特色
+
+- **日本傳統色：** 白天是和紙底配靛藍、青竹、藤紫、赤土，晚上是納戸藍。H1–H6 每一級一個顏色。
+- **為每天的日記設計：** 11 個子彈筆記符號，加上6分鐘日記的早上和晚上提示框。
+- **PARA 資料夾：** 最上層資料夾是卡片，照開頭數字 0–4 分顏色。
+- **兩個搭配的外掛：** 打 `/` 插入內容、照自己的規則幫標籤上色。不裝也能用 theme。
+- **中英文都顧到：** 字型清單包含繁體中文字型，說明也有中英兩種。
+- **輕巧、可離線：** 只有一個純 CSS 檔，不從網路載入任何東西。
+
+### 安裝
 
 1. 把這個 repo 的 `manifest.json` 和 `theme.css` 複製到 vault 的 `.obsidian/themes/Aizome/` 資料夾（資料夾名稱要和 manifest 裡的 `name` 一樣）。
 2. 打開 Obsidian › 設定 › 外觀 › 佈景主題，選 Aizome。
-3. 想用 /tip、/morning 這些插入指令，另外裝 [aizome-callouts](https://github.com/chialin/aizome-callouts) 外掛。
+3. 需要的話，再裝兩個[搭配的外掛](#搭配的外掛)。
 
 ### 顏色
 
-| 用途             | 顏色      |
-| ---------------- | --------- |
-| H1 深靛藍        | `#1F3A68` |
-| H2 和紙藍        | `#2F5E9E` |
-| H3 青竹          | `#276E6F` |
-| H4 藤紫          | `#6A4C9C` |
-| H5 赤土          | `#A0522D` |
-| H6 灰藍          | `#5C6B7A` |
-| 強調色、內部連結 | `#3E5C8A` |
-| 外部連結         | `#2F5E9E` |
-| 正文             | `#2B2A28` |
-| 背景             | `#F7F3EC` |
+![H1 到 H6 標題在亮色與暗色模式的顏色](docs/images/heading-colors.png)
+
+| 用途             | 亮色             | 暗色             |
+| ---------------- | ---------------- | ---------------- |
+| H1               | 深靛藍 `#1F3A68` | 金茶 `#E3B868`   |
+| H2               | 和紙藍 `#2F5E9E` | 和紙藍 `#6C9CF0` |
+| H3               | 青竹 `#276E6F`   | 青竹 `#74BDB9`   |
+| H4               | 藤紫 `#6A4C9C`   | 藤紫 `#B9A2E0`   |
+| H5               | 赤土 `#A0522D`   | 赤土 `#E0A07C`   |
+| H6               | 灰藍 `#5C6B7A`   | 灰藍 `#A3B0BE`   |
+| 強調色、內部連結 | `#3E5C8A`        | `#93ADD8`        |
+| 外部連結         | `#2F5E9E`        | `#6C9CF0`        |
+| 正文             | `#2B2A28`        | `#DEDAD1`        |
+| 背景             | `#F7F3EC`        | `#162A33`        |
 
 ### 介面字體
 
@@ -111,9 +166,11 @@ On desktop, the sidebars and the note are rounded panels.
 
 ### 標籤
 
-淡底圓角標籤，統一用和紙藍；屬性裡的標籤是純文字。想照標籤名稱分顏色，裝 [Aizome Tags](https://github.com/chialin/aizome-tags) 外掛，在它的設定頁自己定規則。
+淡底圓角標籤，統一用和紙藍；屬性裡的標籤是純文字。想照標籤名稱分顏色，加裝 [Aizome Tags](#搭配的外掛) 外掛。
 
 ### 子彈筆記
+
+![子彈筆記符號在亮色與暗色模式的樣子](docs/images/bullet-journal.png)
 
 把待辦方括號裡的空格換成下面的字：
 
@@ -133,10 +190,14 @@ On desktop, the sidebars and the note are rounded panels.
 
 ### 提示框
 
+![八種提示框在亮色與暗色模式的樣子](docs/images/callouts.png)
+
 內建的 note、tip、success、question、warning、danger、example、quote 都有各自的顏色，另外加了兩種：
 
 - `> [!morning]`：6分鐘日記早上，琥珀色膠囊標題＋時間軸線
 - `> [!evening]`：6分鐘日記晚上，和紙藍膠囊標題＋時間軸線
+
+![早上和晚上的提示框在亮色與暗色模式的樣子](docs/images/six-minute-journal.png)
 
 ### 檔案列表與 PARA
 
@@ -146,8 +207,31 @@ On desktop, the sidebars and the note are rounded panels.
 
 桌面版的左右側欄和筆記區是圓角面板。
 
-### 上架前待辦
+### 搭配的外掛
 
-- [x] 暗色版
-- [x] 512×288 截圖 `screenshot.png`
-- [x] repo 改公開、建 GitHub release（tag 要和 `version` 一樣，附上 manifest.json 和 theme.css）
+兩個外掛不搭配這個 theme 也能用，到各自的 GitHub Releases 頁面下載安裝。
+
+#### Aizome Callouts
+
+[Aizome Callouts](https://github.com/chialin/aizome-callouts) 在 Obsidian 的 `/` 選單加入指令。要先到「設定 › 核心外掛」開啟「斜線指令」。
+
+| 指令                                                                           | 插入                     |
+| ------------------------------------------------------------------------------ | ------------------------ |
+| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | 提示框                   |
+| `/bujo`                                                                        | Quick Log 標題加一行待辦 |
+| `/morning` `/evening`                                                          | 6分鐘日記，問題都先填好  |
+| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | 一對文字樣式的符號       |
+
+有些指令和 Obsidian 內建的同名，而且內建的排在前面，請選「Aizome Callouts」開頭的那一個。想把選好的文字包起來，要用快捷鍵或命令面板執行，因為直接打 `/` 會蓋掉選取的文字。
+
+它的 repo 裡另外有中文和英文的每日筆記範本。
+
+#### Aizome Tags
+
+![照規則上色的標籤在亮色與暗色模式的樣子](docs/images/tags.png)
+
+[Aizome Tags](https://github.com/chialin/aizome-tags) 照自己定的規則幫標籤上色，例如「開頭是 `project`」或「名稱包含 `idea`」。內文、編輯模式和屬性裡的標籤都會換色。可以從 8 個色票挑，也可以用任何顏色，暗色模式的顏色會自動算好。
+
+### 授權
+
+[MIT](LICENSE)。用 [Claude](https://claude.com) 協助製作。
