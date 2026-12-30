@@ -276,16 +276,37 @@ body {
   --checklist-done-color: var(--aizome-muted);
   --checklist-done-decoration: line-through;
 }
-/* Custom states: the symbol is drawn inside the checkbox */
+/* Custom states: the symbol is drawn inside the checkbox.
+   Live preview sets data-task on the checkbox itself; reading view sets it on the list item,
+   leaves it empty for an open task, and wraps the checkbox in a paragraph when the list has
+   blank lines between items */
 input[type="checkbox"][data-task]:not([data-task=" "]):not([data-task="x"]):not(
     [data-task="X"]
-  ) {
+  ),
+li[data-task]:not([data-task=""]):not([data-task=" "]):not([data-task="x"]):not(
+    [data-task="X"]
+  )
+  > input[type="checkbox"],
+li[data-task]:not([data-task=""]):not([data-task=" "]):not([data-task="x"]):not(
+    [data-task="X"]
+  )
+  > p
+  > input[type="checkbox"] {
   background: transparent;
   border-color: var(--aizome-task-color, var(--aizome-accent));
 }
 input[type="checkbox"][data-task]:not([data-task=" "]):not([data-task="x"]):not(
     [data-task="X"]
-  )::after {
+  )::after,
+li[data-task]:not([data-task=""]):not([data-task=" "]):not([data-task="x"]):not(
+    [data-task="X"]
+  )
+  > input[type="checkbox"]::after,
+li[data-task]:not([data-task=""]):not([data-task=" "]):not([data-task="x"]):not(
+    [data-task="X"]
+  )
+  > p
+  > input[type="checkbox"]::after {
   content: var(--aizome-task-glyph);
   -webkit-mask-image: none;
   mask-image: none;
@@ -302,7 +323,9 @@ input[type="checkbox"][data-task]:not([data-task=" "]):not([data-task="x"]):not(
   position: absolute;
   inset: 0;
 }
-input[type="checkbox"][data-task] {
+input[type="checkbox"][data-task],
+li[data-task] > input[type="checkbox"],
+li[data-task] > p > input[type="checkbox"] {
   position: relative;
 }
 [data-task="/"] {
@@ -345,12 +368,39 @@ input[type="checkbox"][data-task] {
 input[type="checkbox"][data-task=">"]:not([data-task=" "]):not(
     [data-task="x"]
   ):not([data-task="X"])::after,
+li[data-task=">"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task=">"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after,
 input[type="checkbox"][data-task="<"]:not([data-task=" "]):not(
     [data-task="x"]
   ):not([data-task="X"])::after,
+li[data-task="<"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="<"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after,
 input[type="checkbox"][data-task="-"]:not([data-task=" "]):not(
     [data-task="x"]
-  ):not([data-task="X"])::after {
+  ):not([data-task="X"])::after,
+li[data-task="-"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="-"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after {
   font-size: calc(var(--checkbox-size, 15px) * 1.35);
   font-weight: 900;
   padding-bottom: 1px;
@@ -360,18 +410,54 @@ input[type="checkbox"][data-task="-"]:not([data-task=" "]):not(
 input[type="checkbox"][data-task=">"]:not([data-task=" "]):not(
     [data-task="x"]
   ):not([data-task="X"])::after,
+li[data-task=">"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task=">"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after,
 input[type="checkbox"][data-task="<"]:not([data-task=" "]):not(
     [data-task="x"]
-  ):not([data-task="X"])::after {
+  ):not([data-task="X"])::after,
+li[data-task="<"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="<"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after {
   transform: translateY(-0.1em);
 }
 /* As text, – and ◐ shift with the font, so draw them instead to keep them centered in the box */
 input[type="checkbox"][data-task="-"]:not([data-task=" "]):not(
     [data-task="x"]
   ):not([data-task="X"])::after,
+li[data-task="-"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="-"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after,
 input[type="checkbox"][data-task="/"]:not([data-task=" "]):not(
     [data-task="x"]
-  ):not([data-task="X"])::after {
+  ):not([data-task="X"])::after,
+li[data-task="/"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="/"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after {
   content: "";
   position: absolute;
   inset: auto;
@@ -383,7 +469,16 @@ input[type="checkbox"][data-task="/"]:not([data-task=" "]):not(
 }
 input[type="checkbox"][data-task="-"]:not([data-task=" "]):not(
     [data-task="x"]
-  ):not([data-task="X"])::after {
+  ):not([data-task="X"])::after,
+li[data-task="-"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="-"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after {
   width: 60%;
   height: 2px;
   border-radius: 1px;
@@ -391,7 +486,16 @@ input[type="checkbox"][data-task="-"]:not([data-task=" "]):not(
 }
 input[type="checkbox"][data-task="/"]:not([data-task=" "]):not(
     [data-task="x"]
-  ):not([data-task="X"])::after {
+  ):not([data-task="X"])::after,
+li[data-task="/"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > input[type="checkbox"]::after,
+li[data-task="/"]:not([data-task=""]):not([data-task=" "]):not(
+    [data-task="x"]
+  ):not([data-task="X"])
+  > p
+  > input[type="checkbox"]::after {
   width: 62%;
   height: 62%;
   border-radius: 50%;
