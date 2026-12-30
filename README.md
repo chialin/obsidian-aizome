@@ -2,6 +2,8 @@
 
 English | [繁體中文](#繁體中文)
 
+![Aizome in light mode and dark mode](screenshot.png)
+
 An Obsidian theme with an off-white washi paper background, indigo-dyed (aizome) colors and a sans-serif font. Each heading level H1–H6 has its own color, and it supports bullet journal symbols and the six-minute journal.
 
 > Light and dark modes are both included. Dark mode uses a nando (teal-leaning deep blue) background and switches automatically when Obsidian is in dark mode.
@@ -68,17 +70,15 @@ When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 
 
 On desktop, the sidebars and the note are rounded panels.
 
-## Before submitting to the community list
-
-- [x] Dark mode
-- [x] 512×288 screenshot `screenshot.png`
-- [x] Make the repo public and create a GitHub release (the tag must match `version`, with manifest.json and theme.css attached)
+Made with help from [Claude](https://claude.com).
 
 ---
 
 ## 繁體中文
 
 [English](#aizome-藍染) | 繁體中文
+
+![Aizome 的亮色與暗色模式](screenshot.png)
 
 給 Obsidian 用的 theme。米白和紙底、藍染色系、黑體字，H1–H6 每一級一個顏色，支援子彈筆記符號和6分鐘日記。
 
@@ -146,8 +146,4 @@ On desktop, the sidebars and the note are rounded panels.
 
 桌面版的左右側欄和筆記區是圓角面板。
 
-### 上架前待辦
-
-- [x] 暗色版
-- [x] 512×288 截圖 `screenshot.png`
-- [x] repo 改公開、建 GitHub release（tag 要和 `version` 一樣，附上 manifest.json 和 theme.css）
+用 [Claude](https://claude.com) 協助製作。
