@@ -14,6 +14,12 @@ const PAIRS = [
   ["text", "side"],
   ["muted", "side"],
   ["accent", "side"],
+  // The "Plain background" setting shows these on single colors
+  ["gradient-text", "side"],
+  ["text", "desk"],
+  ["gradient-text", "desk"],
+  // The open file with the "Plain top-level folders" setting
+  ["accent", "blue-soft"],
   ["code-ink", "code-bg"],
   ["text", "highlight"],
   ...["text", "gradient-text", "accent"].flatMap((name) => [
@@ -39,10 +45,15 @@ function readPalette(mode) {
 
 const palettes = Object.fromEntries(MODES.map((m) => [m, readPalette(m)]));
 
-// Variables set on specific elements, such as --aizome-task-color
+// Variables set on specific elements, such as --aizome-task-color.
+// Settings only override palette variables, so their rules do not count as definitions.
 const localVariables = new Set();
 root.walkDecls(/^--aizome-/, (decl) => {
-  if (!MODES.some((m) => decl.parent.selector === `.theme-${m}`)) {
+  const { selector } = decl.parent;
+  if (
+    !MODES.some((m) => selector === `.theme-${m}`) &&
+    !selector.startsWith("body.aizome-")
+  ) {
     localVariables.add(decl.prop);
   }
 });

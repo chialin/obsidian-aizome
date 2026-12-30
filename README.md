@@ -40,9 +40,22 @@ An Obsidian theme with backgrounds inspired by dip-dyed indigo cloth (aizome) an
 | Body text              | `#1F2B38`             | `#DEDAD1`              |
 | Note background        | `#F8FBFB`             | `#162A33`              |
 
-## Interface font size
+## Settings
 
-The sidebar, menus and settings use text one size larger than Obsidian's default (12→14, 13→15, 15→17, 20→22px). To adjust it, change the four `--font-ui-*` values in section 2 of `theme.css`. The note text size is still set in Settings › Appearance › Font size.
+Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) community plugin to adjust Aizome without editing any files. Your changes stay when the theme updates. Without the plugin, the theme uses the defaults below.
+
+| Setting                 | What it does                                                                           | Default           |
+| ----------------------- | -------------------------------------------------------------------------------------- | ----------------- |
+| Heading 1–6             | Heading colors, separate for light and dark mode. Heading 1 also colors the note title | [Colors](#colors) |
+| Interface font size     | Text in the sidebar, menus and settings on desktop, 12–20px                            | 15px              |
+| Note line height        | Space between lines in notes, 1.3–2.2                                                  | 1.75              |
+| Plain top-level folders | Turns off the folder cards and their colors                                            | Off               |
+| Square window           | Turns off the rounded panels on desktop                                                | Off               |
+| Plain background        | Turns off the dip-dyed gradient in the window and the sidebars                         | Off               |
+
+The theme's own colors have a text contrast of at least 4.5:1. Colors you pick yourself are not checked.
+
+The default interface text is one size larger than Obsidian's own. On phones and tablets, and for the text in your notes, set the size in Settings › Appearance › Font size.
 
 ## Tags
 
@@ -160,9 +173,22 @@ Its repo also has daily note templates in English and Chinese.
 | 正文             | `#1F2B38`        | `#DEDAD1`        |
 | 筆記背景         | `#F8FBFB`        | `#162A33`        |
 
-### 介面字體
+### 外觀設定
 
-側欄、選單和設定頁的字比 Obsidian 預設大一號（12→14、13→15、15→17、20→22px）。想再調整，改 `theme.css` 第 2 段的 `--font-ui-*` 四個數字。筆記內文大小仍由「設定 › 外觀 › 字型大小」決定。
+安裝社群外掛 [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)，不用改檔案就能調整 Aizome，theme 更新後設定也會保留。沒裝外掛時，就是下表的預設值。
+
+| 設定                 | 作用                                                        | 預設          |
+| -------------------- | ----------------------------------------------------------- | ------------- |
+| 標題 1–6             | 標題顏色，亮色和暗色分開設定。標題 1 也會改變筆記標題的顏色 | [顏色](#顏色) |
+| 介面字體大小         | 桌面版側欄、選單和設定頁的字，12–20px                       | 15px          |
+| 筆記行高             | 筆記的行距，1.3–2.2                                         | 1.75          |
+| 最上層資料夾不用卡片 | 關掉資料夾卡片和它們的顏色                                  | 關            |
+| 方正視窗             | 關掉桌面版的圓角面板                                        | 關            |
+| 純色背景             | 關掉視窗和側欄的藍染漸層                                    | 關            |
+
+theme 內建顏色的文字對比至少 4.5:1，自己挑的顏色不會檢查。
+
+介面的字預設比 Obsidian 大一號。手機和平板的介面，以及筆記內文的大小，都由「設定 › 外觀 › 字型大小」決定。
 
 ### 標籤
 
