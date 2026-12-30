@@ -97,10 +97,12 @@ Both work without the theme too. Install them from their GitHub release pages.
 
 | Command                                                                        | Inserts                                              |
 | ------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | A callout, around the selected text if there is any  |
+| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | A callout                                            |
 | `/bujo`                                                                        | A Quick Log heading and a to-do line                 |
 | `/morning` `/evening`                                                          | The six-minute journal, with its questions filled in |
-| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | A text style; run it again to remove it              |
+| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | A pair of style markers                              |
+
+Obsidian has commands with some of the same names and lists them first, so pick the entry that starts with "Aizome Callouts". To wrap selected text, run the command from a hotkey or the command palette, because typing `/` replaces the selection.
 
 Its repo also has daily note templates in English and Chinese.
 
@@ -213,12 +215,14 @@ Its repo also has daily note templates in English and Chinese.
 
 [Aizome Callouts](https://github.com/chialin/aizome-callouts) 在 Obsidian 的 `/` 選單加入指令。要先到「設定 › 核心外掛」開啟「斜線指令」。
 
-| 指令                                                                           | 插入                             |
-| ------------------------------------------------------------------------------ | -------------------------------- |
-| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | 提示框，有選字就把選的文字包進去 |
-| `/bujo`                                                                        | Quick Log 標題加一行待辦         |
-| `/morning` `/evening`                                                          | 6分鐘日記，問題都先填好          |
-| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | 文字樣式，再下一次指令會拿掉     |
+| 指令                                                                           | 插入                     |
+| ------------------------------------------------------------------------------ | ------------------------ |
+| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | 提示框                   |
+| `/bujo`                                                                        | Quick Log 標題加一行待辦 |
+| `/morning` `/evening`                                                          | 6分鐘日記，問題都先填好  |
+| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | 一對文字樣式的符號       |
+
+有些指令和 Obsidian 內建的同名，而且內建的排在前面，請選「Aizome Callouts」開頭的那一個。想把選好的文字包起來，要用快捷鍵或命令面板執行，因為直接打 `/` 會蓋掉選取的文字。
 
 它的 repo 裡另外有中文和英文的每日筆記範本。
 
