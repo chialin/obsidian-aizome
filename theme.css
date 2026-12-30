@@ -1,19 +1,34 @@
 /* =========================================================
    Aizome — an indigo-dyed Obsidian theme
-   Light: warm washi paper. Dark: nando blue (section 17).
-   Design: light, washi blue, sans-serif
+   Light: pale dip-dyed indigo. Dark: nando blue (section 17).
+   Design: light, washi blue, sans-serif. On desktop the window deepens from top to bottom, like dip-dyed cloth
    ========================================================= */
 
 /* ---------- 1. Palette ---------- */
 .theme-light {
   /* Surfaces */
-  --aizome-bg: #f7f3ec; /* Note background (warm washi) */
-  --aizome-side: #efeae0; /* Sidebar */
-  --aizome-desk: #e9e4da; /* Outermost */
-  --aizome-line: #ddd6c9; /* Dividers */
-  --aizome-text: #2b2a28; /* Body text */
-  --aizome-muted: #6b665e; /* Secondary text */
-  --aizome-accent: #3e5c8a; /* Accent, internal links */
+  --aizome-bg: #f8fbfb; /* Note background */
+  --aizome-side: #e4eff3; /* Sidebar */
+  --aizome-desk: #d3e3ea; /* Outermost */
+  --aizome-line: #b4cbda; /* Dividers */
+  --aizome-text: #1f2b38; /* Body text */
+  --aizome-muted: #46566a; /* Secondary text */
+  --aizome-accent: #2a4f84; /* Accent, internal links */
+
+  /* Window and sidebar gradients (desktop, section 16) and the secondary text on them */
+  --aizome-desk-gradient: linear-gradient(
+    #edf5f6,
+    #d9e8ee 30%,
+    #b4cfde 65%,
+    #8fb2cc
+  );
+  --aizome-side-gradient: linear-gradient(
+    #f3f8f9,
+    #e4eff3 40%,
+    #c9deea 75%,
+    #afcadc
+  );
+  --aizome-gradient-text: #304056;
 
   /* Headings H1–H6 */
   --aizome-h1: #1f3a68; /* Deep indigo */
@@ -24,30 +39,30 @@
   --aizome-h6: #5c6b7a; /* Blue-gray */
 
   /* Supporting colors */
-  --aizome-blue-soft: #e4e8f0;
-  --aizome-blue-line: #c9d3e3;
+  --aizome-blue-soft: #dee7ef;
+  --aizome-blue-line: #bcccdf;
   --aizome-teal-soft: #e2efee;
   --aizome-purple-soft: #ece7f4;
   --aizome-red: #a33a3a;
   --aizome-amber: #8a5a00;
   --aizome-green: #386b33;
-  --aizome-code-bg: #ece7dd;
+  --aizome-code-bg: #e2edf2;
   --aizome-code-ink: #8f4826;
   --aizome-highlight: #f3e3a0;
 
   /* File explorer: folder cards and their title backgrounds, by first digit (section 15) */
-  --aizome-card: #f7f3ec;
-  --aizome-folder-0: #e3d7c2;
-  --aizome-folder-1: #d3d8de;
-  --aizome-folder-2: #d2dbd6;
-  --aizome-folder-3: #ded5de;
-  --aizome-folder-4: #e7d6ca;
-  --aizome-folder-other: #dbdbd7;
+  --aizome-card: #f8fbfb;
+  --aizome-folder-0: #e4dece;
+  --aizome-folder-1: #d4dfea;
+  --aizome-folder-2: #d2e2e2;
+  --aizome-folder-3: #dedcea;
+  --aizome-folder-4: #e8ddd6;
+  --aizome-folder-other: #dce1e4;
 
-  /* Obsidian accent color (#3E5C8A) */
-  --accent-h: 216;
-  --accent-s: 38%;
-  --accent-l: 39%;
+  /* Obsidian accent color (#2A4F84) */
+  --accent-h: 215;
+  --accent-s: 52%;
+  --accent-l: 34%;
 
   --background-primary: var(--aizome-bg);
   --background-primary-alt: var(--aizome-side);
@@ -56,12 +71,12 @@
   --background-modifier-border: var(--aizome-line);
   --text-normal: var(--aizome-text);
   --text-muted: var(--aizome-muted);
-  --text-faint: #8a847a;
+  --text-faint: #5d6b7c;
   --text-accent: var(--aizome-accent);
   --text-accent-hover: var(--aizome-h1);
   --interactive-accent: var(--aizome-accent);
   --interactive-accent-hover: var(--aizome-h1);
-  --nav-item-background-active: #e2e6ee;
+  --nav-item-background-active: var(--aizome-blue-soft);
   --nav-item-color-active: var(--aizome-accent);
 }
 
@@ -137,7 +152,7 @@ body {
 .theme-light kbd {
   font-family: var(--font-monospace);
   font-size: 0.8em;
-  border: 1px solid #cfc7b8;
+  border: 1px solid var(--aizome-line);
   border-bottom-width: 2px;
   border-radius: 4px;
   padding: 0 5px;
@@ -153,7 +168,7 @@ body {
   --link-unresolved-color: var(--aizome-muted);
   --link-unresolved-opacity: 1;
   --link-unresolved-decoration-style: dashed;
-  --link-unresolved-decoration-color: #cfc7b8;
+  --link-unresolved-decoration-color: var(--aizome-line);
   --link-external-color: var(--aizome-h2);
   --link-external-color-hover: var(--aizome-h1);
   --link-external-decoration: underline;
@@ -172,7 +187,7 @@ body {
 }
 /* Notes not created yet: gray text, dashed underline */
 .theme-light .markdown-rendered a.internal-link.is-unresolved {
-  text-decoration: underline dashed #cfc7b8;
+  text-decoration: underline dashed var(--aizome-line);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
@@ -192,7 +207,7 @@ body {
 .theme-light {
   --tag-color: var(--aizome-accent);
   --tag-background: var(--aizome-blue-soft);
-  --tag-background-hover: #d7deea;
+  --tag-background-hover: #cfdce8;
   --tag-border-width: 0;
   --tag-radius: 12px;
   --tag-padding-x: 10px;
@@ -541,7 +556,7 @@ li[data-task="!"] {
 .theme-light {
   --blockquote-border-color: var(--aizome-blue-line);
   --blockquote-border-thickness: 3px;
-  --blockquote-color: #4a4640;
+  --blockquote-color: #2b3847;
   --blockquote-background-color: transparent;
 }
 .theme-light .markdown-rendered blockquote blockquote {
@@ -595,10 +610,10 @@ li[data-task="!"] {
 .theme-light .callout[data-callout="quote"],
 .theme-light .callout[data-callout="cite"] {
   --callout-color: 92, 107, 122;
-  background: #eceae5;
+  background: #e6ebef;
 }
 
-/* Six-minute journal: pale beige card with a colored top edge (Morning amber, Evening washi blue) and a pale pill heading */
+/* Six-minute journal: pale card with a colored top edge (Morning amber, Evening washi blue) and a pale pill heading */
 .callout[data-callout="morning"] {
   --callout-color: 138, 90, 0;
   --callout-icon: lucide-sun;
@@ -611,8 +626,8 @@ li[data-task="!"] {
 }
 .callout[data-callout="morning"],
 .callout[data-callout="evening"] {
-  background: #fbf8f2;
-  border: 1px solid #e6ded0;
+  background: var(--aizome-card);
+  border: 1px solid var(--aizome-line);
   border-top: 3px solid rgb(var(--callout-color));
   border-radius: 8px;
   padding: 12px 18px 14px;
@@ -707,7 +722,7 @@ li[data-task="!"] {
   --embed-border-right: 1px solid var(--aizome-blue-line);
   --embed-border-top: 1px solid var(--aizome-blue-line);
   --embed-border-bottom: 1px solid var(--aizome-blue-line);
-  --embed-background: #f2f4f8;
+  --embed-background: #eef4f7;
   --embed-padding: 8px 14px;
 }
 .theme-light .markdown-embed {
@@ -932,22 +947,20 @@ body:not(.is-mobile)
 }
 
 /* ---------- 16. Window: rounded panels (desktop) ---------- */
-/* The sidebars and the note sit on the outermost color as rounded panels. Phones and tablets keep the Obsidian layout. */
+/* The sidebars and the note sit on the window as rounded panels. Phones and tablets keep the Obsidian layout.
+   The window gradient is painted once, on the body, and everything above it is transparent.
+   This also keeps the window opaque when "Translucent window" is on. */
 body:not(.is-mobile) {
-  --titlebar-background: var(--aizome-desk);
-  --titlebar-background-focused: var(--aizome-desk);
-  --ribbon-background: var(--aizome-desk);
-  --ribbon-background-collapsed: var(--aizome-desk);
-  --tab-container-background: var(--aizome-desk);
+  background: var(--aizome-desk-gradient) var(--aizome-desk);
+  --workspace-background-translucent: transparent;
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
   --tab-outline-color: var(--aizome-line);
-  /* Plain secondary text falls just short of 4.5:1 on the outermost color */
-  --aizome-tab-text: color-mix(
-    in srgb,
-    var(--aizome-text) 25%,
-    var(--aizome-muted)
-  );
-  --tab-text-color: var(--aizome-tab-text);
-  --tab-text-color-focused: var(--aizome-tab-text);
+  --tab-text-color: var(--aizome-gradient-text);
+  --tab-text-color-focused: var(--aizome-gradient-text);
   --tab-text-color-active: var(--aizome-text);
   --tab-text-color-focused-active: var(--aizome-text);
 }
@@ -958,10 +971,11 @@ body:not(.is-mobile)
   :is(
     .workspace,
     .workspace-split.mod-sidedock,
+    .workspace-split.mod-root,
     .workspace-tabs,
     .workspace-split.mod-sidedock .workspace-sidedock-vault-profile
   ) {
-  background-color: var(--aizome-desk);
+  background-color: transparent;
 }
 body:not(.is-mobile) .workspace-tabs {
   padding: 0 4px 8px;
@@ -972,7 +986,17 @@ body:not(.is-mobile) .workspace-tab-container {
   overflow: hidden;
 }
 body:not(.is-mobile) .mod-sidedock .workspace-tab-container {
-  background-color: var(--aizome-side);
+  background: var(--aizome-side-gradient);
+}
+body:not(.is-mobile) .mod-sidedock .workspace-tabs .workspace-leaf {
+  background-color: transparent;
+}
+body:not(.is-mobile) :is(.workspace-ribbon, .mod-sidedock) {
+  --icon-color: var(--aizome-gradient-text);
+  --text-muted: var(--aizome-gradient-text);
+  --text-faint: var(--aizome-gradient-text);
+  --nav-item-color: var(--aizome-gradient-text);
+  --nav-heading-color-collapsed: var(--aizome-gradient-text);
 }
 body:not(.is-mobile) .workspace-ribbon.mod-left,
 body:not(.is-mobile) .workspace-ribbon.mod-left::before,
@@ -983,37 +1007,6 @@ body:not(.is-mobile) .workspace-sidedock-vault-profile {
 body:not(.is-mobile) .status-bar {
   background-color: var(--aizome-side);
   border-color: var(--aizome-line);
-}
-
-/* Keep translucent windows opaque */
-/* With "Translucent window" on, the desktop shows through the window and turns it gray. Paint it solid again */
-body.theme-light.is-translucent:not(.is-fullscreen) {
-  --titlebar-background: var(--aizome-desk);
-  --titlebar-background-focused: var(--aizome-desk);
-  --ribbon-background: var(--aizome-desk);
-  --ribbon-background-collapsed: var(--aizome-desk);
-  --tab-container-background: var(--aizome-desk);
-  background-color: var(--aizome-desk);
-}
-body.theme-light.is-translucent:not(.is-fullscreen) .app-container,
-body.theme-light.is-translucent:not(.is-fullscreen) .titlebar,
-body.theme-light.is-translucent:not(.is-fullscreen) .horizontal-main-container,
-body.theme-light.is-translucent:not(.is-fullscreen) .workspace,
-body.theme-light.is-translucent:not(.is-fullscreen) .workspace-ribbon,
-body.theme-light.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-left-split,
-body.theme-light.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-right-split,
-body.theme-light.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-sidedock
-  .workspace-tab-header-container {
-  background-color: var(--aizome-desk);
-}
-body.theme-light.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-sidedock
-  .workspace-leaf,
-body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
-  background-color: var(--aizome-side);
 }
 
 /* =========================================================
@@ -1032,6 +1025,21 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --aizome-text: #dedad1; /* Body text (washi white) */
   --aizome-muted: #a39e95; /* Secondary text */
   --aizome-accent: #93add8; /* Accent, internal links */
+
+  /* Window and sidebar gradients (desktop, section 16) and the secondary text on them */
+  --aizome-desk-gradient: linear-gradient(
+    #2d4852,
+    #223a45 30%,
+    #152832 65%,
+    #0d1a20
+  );
+  --aizome-side-gradient: linear-gradient(
+    #263e48,
+    #1d333d 35%,
+    #162a33 70%,
+    #112128
+  );
+  --aizome-gradient-text: #c9c5bb;
 
   /* Headings H1–H6: H1 golden brown, H2 saturated blue, the rest brightened */
   --aizome-h1: #e3b868; /* Golden brown (kincha) */
@@ -1073,7 +1081,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --background-modifier-border: var(--aizome-line);
   --text-normal: var(--aizome-text);
   --text-muted: var(--aizome-muted);
-  --text-faint: #7e7a72;
+  --text-faint: #938f86;
   --text-accent: var(--aizome-accent);
   --text-accent-hover: var(--aizome-hover);
   --text-on-accent: #0d1a20;
@@ -1414,34 +1422,4 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   .metadata-input-longtext,
 .theme-dark .metadata-property[data-property-type="date"] input {
   color: var(--aizome-accent);
-}
-
-/* Keep translucent windows opaque */
-body.theme-dark.is-translucent:not(.is-fullscreen) {
-  --titlebar-background: var(--aizome-desk);
-  --titlebar-background-focused: var(--aizome-desk);
-  --ribbon-background: var(--aizome-desk);
-  --ribbon-background-collapsed: var(--aizome-desk);
-  --tab-container-background: var(--aizome-desk);
-  background-color: var(--aizome-desk);
-}
-body.theme-dark.is-translucent:not(.is-fullscreen) .app-container,
-body.theme-dark.is-translucent:not(.is-fullscreen) .titlebar,
-body.theme-dark.is-translucent:not(.is-fullscreen) .horizontal-main-container,
-body.theme-dark.is-translucent:not(.is-fullscreen) .workspace,
-body.theme-dark.is-translucent:not(.is-fullscreen) .workspace-ribbon,
-body.theme-dark.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-left-split,
-body.theme-dark.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-right-split,
-body.theme-dark.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-sidedock
-  .workspace-tab-header-container {
-  background-color: var(--aizome-desk);
-}
-body.theme-dark.is-translucent:not(.is-fullscreen)
-  .workspace-split.mod-sidedock
-  .workspace-leaf,
-body.theme-dark.is-translucent:not(.is-fullscreen) .status-bar {
-  background-color: var(--aizome-side);
 }
