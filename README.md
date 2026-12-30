@@ -95,12 +95,12 @@ Both work without the theme too. Install them from their GitHub release pages.
 
 [Aizome Callouts](https://github.com/chialin/aizome-callouts) adds commands to Obsidian's `/` menu. Turn on Slash commands in Settings › Core plugins first.
 
-| Command                                                                        | Inserts                                              |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | A callout                                            |
-| `/bujo`                                                                        | A Quick Log heading and a to-do line                 |
-| `/morning` `/evening`                                                          | The six-minute journal, with its questions filled in |
-| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | A pair of style markers                              |
+| Command                                                                        | Inserts                                                                                |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | A callout                                                                              |
+| `/bujo`                                                                        | A Quick Log heading and six common states, each with its name (version 0.3.0 or later) |
+| `/morning` `/evening`                                                          | The six-minute journal, with its questions filled in                                   |
+| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | A pair of style markers                                                                |
 
 Obsidian has commands with some of the same names and lists them first, so pick the entry that starts with "Aizome Callouts". To wrap text, select it before you type `/` (version 0.2.0 or later). The menu opens only at the start of a line or after a space; anywhere else, use a hotkey or the command palette.
 
@@ -215,12 +215,12 @@ Its repo also has daily note templates in English and Chinese.
 
 [Aizome Callouts](https://github.com/chialin/aizome-callouts) 在 Obsidian 的 `/` 選單加入指令。要先到「設定 › 核心外掛」開啟「斜線指令」。
 
-| 指令                                                                           | 插入                     |
-| ------------------------------------------------------------------------------ | ------------------------ |
-| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | 提示框                   |
-| `/bujo`                                                                        | Quick Log 標題加一行待辦 |
-| `/morning` `/evening`                                                          | 6分鐘日記，問題都先填好  |
-| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | 一對文字樣式的符號       |
+| 指令                                                                           | 插入                                                      |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `/note` `/tip` `/success` `/question` `/warning` `/danger` `/example` `/quote` | 提示框                                                    |
+| `/bujo`                                                                        | Quick Log 標題加六種常用狀態，附上名稱（外掛 0.3.0 版起） |
+| `/morning` `/evening`                                                          | 6分鐘日記，問題都先填好                                   |
+| `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | 一對文字樣式的符號                                        |
 
 有些指令和 Obsidian 內建的同名，而且內建的排在前面，請選「Aizome Callouts」開頭的那一個。想把文字包起來，先選好再打 `/`（外掛 0.2.0 版起）。選單只在行首或空格後面才會跳出來，其他位置請用快捷鍵或命令面板。
 
