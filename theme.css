@@ -1284,6 +1284,10 @@ body:not(.is-mobile) .status-bar {
 }
 
 /* Tags: same shape as light mode */
+/* Obsidian sets a lighter tag background on phones and tablets, which lowers the text contrast */
+.is-mobile.theme-dark {
+  --tag-background: rgba(62, 92, 138, 0.22);
+}
 .theme-dark a.tag {
   display: inline-block;
   margin: 6px 8px 6px 0;
