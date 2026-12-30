@@ -4,6 +4,137 @@
    Design: light, washi blue, sans-serif. On desktop the window deepens from top to bottom, like dip-dyed cloth
    ========================================================= */
 
+/* Settings shown by the Style Settings plugin. The defaults repeat values from this file; tests/settings.test.js compares them. */
+/* @settings
+name: Aizome
+id: aizome
+settings:
+    -
+        id: aizome-headings
+        title: Heading colors
+        title.zh-TW: 標題顏色
+        description: Light and dark mode have separate colors.
+        description.zh-TW: 亮色和暗色模式分開設定。
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: h1-color
+        title: Heading 1
+        title.zh-TW: 標題 1
+        description: Also colors the note title at the top of a note.
+        description.zh-TW: 筆記最上方的標題也會跟著換色。
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#1f3a68'
+        default-dark: '#e3b868'
+    -
+        id: h2-color
+        title: Heading 2
+        title.zh-TW: 標題 2
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#2f5e9e'
+        default-dark: '#6c9cf0'
+    -
+        id: h3-color
+        title: Heading 3
+        title.zh-TW: 標題 3
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#276e6f'
+        default-dark: '#74bdb9'
+    -
+        id: h4-color
+        title: Heading 4
+        title.zh-TW: 標題 4
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#6a4c9c'
+        default-dark: '#b9a2e0'
+    -
+        id: h5-color
+        title: Heading 5
+        title.zh-TW: 標題 5
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#a0522d'
+        default-dark: '#e0a07c'
+    -
+        id: h6-color
+        title: Heading 6
+        title.zh-TW: 標題 6
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#5c6b7a'
+        default-dark: '#a3b0be'
+    -
+        id: aizome-typography
+        title: Typography
+        title.zh-TW: 文字
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: aizome-ui-font-size
+        title: Interface font size
+        title.zh-TW: 介面字體大小
+        description: Sidebar, menus and settings on desktop, in pixels. Phones and tablets follow Obsidian's own font size.
+        description.zh-TW: 桌面版的側欄、選單和設定頁，單位是像素。手機和平板跟著 Obsidian 的字型大小。
+        type: variable-number-slider
+        default: 15
+        min: 12
+        max: 20
+        step: 1
+        format: px
+    -
+        id: line-height-normal
+        title: Note line height
+        title.zh-TW: 筆記行高
+        type: variable-number-slider
+        default: 1.75
+        min: 1.3
+        max: 2.2
+        step: 0.05
+    -
+        id: aizome-layout
+        title: Layout and background
+        title.zh-TW: 版面與背景
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: aizome-plain-folders
+        title: Plain top-level folders
+        title.zh-TW: 最上層資料夾不用卡片
+        description: Turns off the folder cards and their colors.
+        description.zh-TW: 關掉資料夾卡片和它們的顏色。
+        type: class-toggle
+        default: false
+    -
+        id: aizome-square-window
+        title: Square window
+        title.zh-TW: 方正視窗
+        description: Turns off the rounded panels on desktop.
+        description.zh-TW: 關掉桌面版的圓角面板。
+        type: class-toggle
+        default: false
+    -
+        id: aizome-plain-background
+        title: Plain background
+        title.zh-TW: 純色背景
+        description: Turns off the dip-dyed gradient in the window and the sidebars.
+        description.zh-TW: 關掉視窗和側欄的藍染漸層。
+        type: class-toggle
+        default: false
+*/
+
 /* ---------- 1. Palette ---------- */
 .theme-light {
   /* Surfaces */
@@ -95,10 +226,11 @@ body {
   --line-height-normal: 1.75;
 
   /* Interface text is one step larger than the Obsidian default (sidebar, menus, settings) */
-  --font-ui-smaller: 14px; /* Default 12px */
-  --font-ui-small: 15px; /* Default 13px; used by most of the sidebar */
-  --font-ui-medium: 17px; /* Default 15px */
-  --font-ui-large: 22px; /* Default 20px */
+  --aizome-ui-font-size: 15px; /* Used by most of the sidebar */
+  --font-ui-smaller: calc(var(--aizome-ui-font-size) - 1px); /* Default 12px */
+  --font-ui-small: var(--aizome-ui-font-size); /* Default 13px */
+  --font-ui-medium: calc(var(--aizome-ui-font-size) + 2px); /* Default 15px */
+  --font-ui-large: calc(var(--aizome-ui-font-size) + 7px); /* Default 20px */
 }
 
 /* ---------- 3. Headings ---------- */
@@ -121,7 +253,7 @@ body {
   --h6-color: var(--aizome-h6);
   --h6-size: 0.875em;
   --h6-weight: 600;
-  --inline-title-color: var(--aizome-h1);
+  --inline-title-color: var(--h1-color);
 }
 .theme-light .markdown-rendered h6,
 .theme-light .HyperMD-header-6 {
@@ -783,8 +915,10 @@ body:not(.is-mobile),
 
 /* ---------- 15. File explorer: folder cards ---------- */
 /* Each top-level folder is a card with a tinted title and a colored line on its top edge.
-   Folders whose names start with 0–4 (0 Inbox, 1 Projects, 2 Areas, 3 Resources, 4 Archive) get their own color; the rest are blue-gray. */
-.workspace-leaf-content[data-type="file-explorer"]
+   Folders whose names start with 0–4 (0 Inbox, 1 Projects, 2 Areas, 3 Resources, 4 Archive) get their own color; the rest are blue-gray.
+   The setting "Plain top-level folders" turns all of this off. :where() keeps the specificity unchanged. */
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder {
@@ -797,42 +931,48 @@ body:not(.is-mobile),
   border-top-color: var(--aizome-folder-color);
   border-radius: 8px;
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder:has(> .nav-folder-title[data-path^="0"]) {
   --aizome-folder-color: var(--aizome-amber);
   --aizome-folder-tint: var(--aizome-folder-0);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder:has(> .nav-folder-title[data-path^="1"]) {
   --aizome-folder-color: var(--aizome-h2);
   --aizome-folder-tint: var(--aizome-folder-1);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder:has(> .nav-folder-title[data-path^="2"]) {
   --aizome-folder-color: var(--aizome-h3);
   --aizome-folder-tint: var(--aizome-folder-2);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder:has(> .nav-folder-title[data-path^="3"]) {
   --aizome-folder-color: var(--aizome-h4);
   --aizome-folder-tint: var(--aizome-folder-3);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder:has(> .nav-folder-title[data-path^="4"]) {
   --aizome-folder-color: var(--aizome-h5);
   --aizome-folder-tint: var(--aizome-folder-4);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder
@@ -846,7 +986,7 @@ body:not(.is-mobile),
   );
   border-radius: 7px;
 }
-body:not(.is-mobile)
+body:not(.is-mobile):where(:not(.aizome-plain-folders))
   .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
@@ -854,7 +994,7 @@ body:not(.is-mobile)
   > .nav-folder-title.nav-folder-title {
   padding-block: 7px 4px;
 }
-.is-mobile
+.is-mobile:where(:not(.aizome-plain-folders))
   .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
@@ -862,7 +1002,8 @@ body:not(.is-mobile)
   > .nav-folder-title.nav-folder-title {
   padding-top: calc(var(--size-4-2) + 3px);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder
@@ -873,7 +1014,8 @@ body:not(.is-mobile)
     var(--aizome-card)
   );
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder
@@ -883,7 +1025,8 @@ body:not(.is-mobile)
   color: var(--aizome-folder-color);
 }
 /* Keep the folder name in view while scrolling through its files */
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder:not(.is-collapsed)
@@ -893,7 +1036,8 @@ body:not(.is-mobile)
   z-index: 2;
   border-radius: 7px 7px 0 0;
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder
@@ -904,7 +1048,8 @@ body:not(.is-mobile)
   border-inline-start: 0;
 }
 /* Obsidian stretches rows to the edge of the card, so trim them there. A focused row keeps its focus ring. */
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder
@@ -912,7 +1057,7 @@ body:not(.is-mobile)
   .tree-item-self:not(.has-focus) {
   clip-path: inset(0 0 0 6px round 6px);
 }
-.is-rtl
+.is-rtl:where(:not(.aizome-plain-folders))
   .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
@@ -921,7 +1066,7 @@ body:not(.is-mobile)
   .tree-item-self:not(.has-focus) {
   clip-path: inset(0 6px 0 0 round 6px);
 }
-.is-phone
+.is-phone:where(:not(.aizome-plain-folders))
   .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
@@ -930,7 +1075,8 @@ body:not(.is-mobile)
   .tree-item-self:not(.has-focus) {
   clip-path: inset(0 0 0 6px round 99px);
 }
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder
@@ -941,7 +1087,8 @@ body:not(.is-mobile)
   background-color: var(--aizome-folder-tint);
 }
 /* Drop target while dragging a file over a card */
-.workspace-leaf-content[data-type="file-explorer"]
+:where(body:not(.aizome-plain-folders))
+  .workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
   > .nav-folder.is-being-dragged-over {
@@ -951,7 +1098,8 @@ body:not(.is-mobile)
 /* ---------- 16. Window: rounded panels (desktop) ---------- */
 /* The sidebars and the note sit on the window as rounded panels. Phones and tablets keep the Obsidian layout.
    The window gradient is painted once, on the body, and everything above it is transparent.
-   This also keeps the window opaque when "Translucent window" is on. */
+   This also keeps the window opaque when "Translucent window" is on.
+   The setting "Square window" turns off the spacing, borders and round corners, but not the backgrounds. */
 body:not(.is-mobile) {
   background: var(--aizome-desk-gradient) var(--aizome-desk);
   --workspace-background-translucent: transparent;
@@ -966,7 +1114,7 @@ body:not(.is-mobile) {
   --tab-text-color-active: var(--aizome-text);
   --tab-text-color-focused-active: var(--aizome-text);
 }
-body:not(.is-mobile) .workspace {
+body:not(.is-mobile):where(:not(.aizome-square-window)) .workspace {
   --divider-color: transparent;
 }
 body:not(.is-mobile)
@@ -979,10 +1127,11 @@ body:not(.is-mobile)
   ) {
   background-color: transparent;
 }
-body:not(.is-mobile) .workspace-tabs {
+body:not(.is-mobile):where(:not(.aizome-square-window)) .workspace-tabs {
   padding: 0 4px 8px;
 }
-body:not(.is-mobile) .workspace-tab-container {
+body:not(.is-mobile):where(:not(.aizome-square-window))
+  .workspace-tab-container {
   border: 1px solid var(--aizome-line);
   border-radius: 12px;
   overflow: hidden;
@@ -1000,10 +1149,14 @@ body:not(.is-mobile) :is(.workspace-ribbon, .mod-sidedock) {
   --nav-item-color: var(--aizome-gradient-text);
   --nav-heading-color-collapsed: var(--aizome-gradient-text);
 }
-body:not(.is-mobile) .workspace-ribbon.mod-left,
-body:not(.is-mobile) .workspace-ribbon.mod-left::before,
-body:not(.is-mobile) .workspace-tab-header-container,
-body:not(.is-mobile) .workspace-sidedock-vault-profile {
+body:not(.is-mobile):where(:not(.aizome-square-window))
+  .workspace-ribbon.mod-left,
+body:not(.is-mobile):where(:not(.aizome-square-window))
+  .workspace-ribbon.mod-left::before,
+body:not(.is-mobile):where(:not(.aizome-square-window))
+  .workspace-tab-header-container,
+body:not(.is-mobile):where(:not(.aizome-square-window))
+  .workspace-sidedock-vault-profile {
   border-width: 0;
 }
 body:not(.is-mobile) .status-bar {
@@ -1038,6 +1191,18 @@ body:not(.is-mobile) .status-bar {
     .nav-buttons-container
   ) {
   background-color: transparent;
+}
+
+/* The setting "Plain background": the same surfaces in single colors, in both modes */
+body.aizome-plain-background {
+  --aizome-desk-gradient: none;
+  --aizome-side-gradient: var(--aizome-side);
+  --aizome-drawer-top: var(--aizome-side);
+  --aizome-drawer-bottom: var(--aizome-side);
+}
+/* On phones and tablets, the view switcher would have the same color as the plain sidebar */
+.is-mobile.aizome-plain-background .workspace-drawer {
+  --interactive-normal: var(--aizome-card);
 }
 
 /* =========================================================
@@ -1142,7 +1307,7 @@ body:not(.is-mobile) .status-bar {
   --h6-color: var(--aizome-h6);
   --h6-size: 0.875em;
   --h6-weight: 600;
-  --inline-title-color: var(--aizome-h1);
+  --inline-title-color: var(--h1-color);
 
   /* Text styles */
   --bold-color: var(--aizome-bold);
