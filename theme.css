@@ -35,6 +35,15 @@
   --aizome-code-ink: #8f4826;
   --aizome-highlight: #f3e3a0;
 
+  /* File explorer: folder cards and their title backgrounds, by first digit (section 15) */
+  --aizome-card: #f7f3ec;
+  --aizome-folder-0: #e3d7c2;
+  --aizome-folder-1: #d3d8de;
+  --aizome-folder-2: #d2dbd6;
+  --aizome-folder-3: #ded5de;
+  --aizome-folder-4: #e7d6ca;
+  --aizome-folder-other: #dbdbd7;
+
   /* Obsidian accent color (#3E5C8A) */
   --accent-h: 216;
   --accent-s: 38%;
@@ -755,46 +764,236 @@ body:not(.is-mobile),
   color: var(--aizome-accent);
 }
 
-/* ---------- 15. PARA folders ---------- */
-/* Bold and color top-level folders whose names start with 0–4 (0 Inbox, 1 Projects, 2 Areas, 3 Resources, 4 Archive) */
-.theme-light
+/* ---------- 15. File explorer: folder cards ---------- */
+/* Each top-level folder is a card with a tinted title and a colored line on its top edge.
+   Folders whose names start with 0–4 (0 Inbox, 1 Projects, 2 Areas, 3 Resources, 4 Archive) get their own color; the rest are blue-gray. */
+.workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="0"],
-.theme-light
+  > .nav-folder {
+  --aizome-folder-color: var(--aizome-h6);
+  --aizome-folder-tint: var(--aizome-folder-other);
+  margin-bottom: 6px;
+  background-color: var(--aizome-card);
+  border: 1px solid
+    color-mix(in srgb, var(--aizome-folder-color) 30%, var(--aizome-line));
+  border-top-color: var(--aizome-folder-color);
+  border-radius: 8px;
+}
+.workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="1"],
-.theme-light
+  > .nav-folder:has(> .nav-folder-title[data-path^="0"]) {
+  --aizome-folder-color: var(--aizome-amber);
+  --aizome-folder-tint: var(--aizome-folder-0);
+}
+.workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="2"],
-.theme-light
+  > .nav-folder:has(> .nav-folder-title[data-path^="1"]) {
+  --aizome-folder-color: var(--aizome-h2);
+  --aizome-folder-tint: var(--aizome-folder-1);
+}
+.workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="3"],
-.theme-light
+  > .nav-folder:has(> .nav-folder-title[data-path^="2"]) {
+  --aizome-folder-color: var(--aizome-h3);
+  --aizome-folder-tint: var(--aizome-folder-2);
+}
+.workspace-leaf-content[data-type="file-explorer"]
   .nav-files-container
   > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="4"] {
+  > .nav-folder:has(> .nav-folder-title[data-path^="3"]) {
+  --aizome-folder-color: var(--aizome-h4);
+  --aizome-folder-tint: var(--aizome-folder-3);
+}
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder:has(> .nav-folder-title[data-path^="4"]) {
+  --aizome-folder-color: var(--aizome-h5);
+  --aizome-folder-tint: var(--aizome-folder-4);
+}
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-title.nav-folder-title {
+  margin: 0;
+  color: var(--aizome-text);
   font-weight: 600;
-  color: var(--aizome-h1);
+  background: linear-gradient(
+    var(--aizome-folder-color) 3px,
+    var(--aizome-folder-tint) 3px
+  );
+  border-radius: 7px;
+}
+body:not(.is-mobile)
+  .workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-title.nav-folder-title {
+  padding-block: 7px 4px;
+}
+.is-mobile
+  .workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-title.nav-folder-title {
+  padding-top: calc(var(--size-4-2) + 3px);
+}
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-title.nav-folder-title:hover {
+  --aizome-folder-tint: color-mix(
+    in srgb,
+    var(--aizome-folder-color) 26%,
+    var(--aizome-card)
+  );
+}
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-title.nav-folder-title
+  .collapse-icon
+  svg.svg-icon {
+  color: var(--aizome-folder-color);
+}
+/* Keep the folder name in view while scrolling through its files */
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder:not(.is-collapsed)
+  > .nav-folder-title.nav-folder-title {
+  position: sticky;
+  top: -4px;
+  z-index: 2;
+  border-radius: 7px 7px 0 0;
+}
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-children {
+  margin: 0;
+  padding-block: 5px;
+  padding-inline: 22px 6px;
+  border-inline-start: 0;
+}
+/* Obsidian stretches rows to the edge of the card, so trim them there. A focused row keeps its focus ring. */
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-children
+  .tree-item-self:not(.has-focus) {
+  clip-path: inset(0 0 0 6px round 6px);
+}
+.is-rtl
+  .workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-children
+  .tree-item-self:not(.has-focus) {
+  clip-path: inset(0 6px 0 0 round 6px);
+}
+.is-phone
+  .workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-children
+  .tree-item-self:not(.has-focus) {
+  clip-path: inset(0 0 0 6px round 99px);
+}
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder
+  > .nav-folder-children
+  .nav-file-title.is-active {
+  color: var(--aizome-text);
+  font-weight: 600;
+  background-color: var(--aizome-folder-tint);
+}
+/* Drop target while dragging a file over a card */
+.workspace-leaf-content[data-type="file-explorer"]
+  .nav-files-container
+  > div
+  > .nav-folder.is-being-dragged-over {
+  outline: 2px solid var(--aizome-folder-color);
 }
 
-/* ---------- 16. Keep translucent windows opaque ---------- */
-/* With "Translucent window" on, the desktop shows through the sidebar and title bar and turns them gray. Paint them solid beige again */
-body.theme-light.is-translucent:not(.is-fullscreen) {
-  --titlebar-background: var(--aizome-side);
-  --titlebar-background-focused: var(--aizome-side);
-  --ribbon-background: var(--aizome-side);
-  --ribbon-background-collapsed: var(--aizome-side);
-  --tab-container-background: var(--aizome-side);
+/* ---------- 16. Window: rounded panels (desktop) ---------- */
+/* The sidebars and the note sit on the outermost color as rounded panels. Phones and tablets keep the Obsidian layout. */
+body:not(.is-mobile) {
+  --titlebar-background: var(--aizome-desk);
+  --titlebar-background-focused: var(--aizome-desk);
+  --ribbon-background: var(--aizome-desk);
+  --ribbon-background-collapsed: var(--aizome-desk);
+  --tab-container-background: var(--aizome-desk);
+  --tab-outline-color: var(--aizome-line);
+  /* Plain secondary text falls just short of 4.5:1 on the outermost color */
+  --aizome-tab-text: color-mix(
+    in srgb,
+    var(--aizome-text) 25%,
+    var(--aizome-muted)
+  );
+  --tab-text-color: var(--aizome-tab-text);
+  --tab-text-color-focused: var(--aizome-tab-text);
+  --tab-text-color-active: var(--aizome-text);
+  --tab-text-color-focused-active: var(--aizome-text);
+}
+body:not(.is-mobile) .workspace {
+  --divider-color: transparent;
+}
+body:not(.is-mobile)
+  :is(
+    .workspace,
+    .workspace-split.mod-sidedock,
+    .workspace-tabs,
+    .workspace-split.mod-sidedock .workspace-sidedock-vault-profile
+  ) {
+  background-color: var(--aizome-desk);
+}
+body:not(.is-mobile) .workspace-tabs {
+  padding: 0 4px 8px;
+}
+body:not(.is-mobile) .workspace-tab-container {
+  border: 1px solid var(--aizome-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+body:not(.is-mobile) .mod-sidedock .workspace-tab-container {
   background-color: var(--aizome-side);
+}
+body:not(.is-mobile) .workspace-ribbon.mod-left,
+body:not(.is-mobile) .workspace-ribbon.mod-left::before,
+body:not(.is-mobile) .workspace-tab-header-container,
+body:not(.is-mobile) .workspace-sidedock-vault-profile {
+  border-width: 0;
+}
+body:not(.is-mobile) .status-bar {
+  background-color: var(--aizome-side);
+  border-color: var(--aizome-line);
+}
+
+/* Keep translucent windows opaque */
+/* With "Translucent window" on, the desktop shows through the window and turns it gray. Paint it solid again */
+body.theme-light.is-translucent:not(.is-fullscreen) {
+  --titlebar-background: var(--aizome-desk);
+  --titlebar-background-focused: var(--aizome-desk);
+  --ribbon-background: var(--aizome-desk);
+  --ribbon-background-collapsed: var(--aizome-desk);
+  --tab-container-background: var(--aizome-desk);
+  background-color: var(--aizome-desk);
 }
 body.theme-light.is-translucent:not(.is-fullscreen) .app-container,
 body.theme-light.is-translucent:not(.is-fullscreen) .titlebar,
@@ -807,10 +1006,12 @@ body.theme-light.is-translucent:not(.is-fullscreen)
   .workspace-split.mod-right-split,
 body.theme-light.is-translucent:not(.is-fullscreen)
   .workspace-split.mod-sidedock
-  .workspace-leaf,
+  .workspace-tab-header-container {
+  background-color: var(--aizome-desk);
+}
 body.theme-light.is-translucent:not(.is-fullscreen)
   .workspace-split.mod-sidedock
-  .workspace-tab-header-container,
+  .workspace-leaf,
 body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   background-color: var(--aizome-side);
 }
@@ -826,7 +1027,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --aizome-side: #112128; /* Sidebar */
   --aizome-desk: #0d1a20; /* Outermost */
   --aizome-line: #263e48; /* Dividers */
-  --aizome-card: #1d333d; /* Card (six-minute journal) */
+  --aizome-card: #1d333d; /* Card (six-minute journal, folder cards) */
   --aizome-card-line: #2d4852;
   --aizome-text: #dedad1; /* Body text (washi white) */
   --aizome-muted: #a39e95; /* Secondary text */
@@ -851,6 +1052,14 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   --aizome-code-bg: #24373f;
   --aizome-code-ink: #e3a27f;
   --aizome-highlight: #52523f;
+
+  /* File explorer: folder title backgrounds, by first digit */
+  --aizome-folder-0: #404943;
+  --aizome-folder-1: #2b465d;
+  --aizome-folder-2: #2d4c53;
+  --aizome-folder-3: #39475a;
+  --aizome-folder-4: #404748;
+  --aizome-folder-other: #354a54;
 
   /* Obsidian accent color (#93ADD8) */
   --accent-h: 217;
@@ -1207,44 +1416,14 @@ body.theme-light.is-translucent:not(.is-fullscreen) .status-bar {
   color: var(--aizome-accent);
 }
 
-/* PARA folders */
-.theme-dark
-  .nav-files-container
-  > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="0"],
-.theme-dark
-  .nav-files-container
-  > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="1"],
-.theme-dark
-  .nav-files-container
-  > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="2"],
-.theme-dark
-  .nav-files-container
-  > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="3"],
-.theme-dark
-  .nav-files-container
-  > div
-  > .tree-item.nav-folder
-  > .nav-folder-title[data-path^="4"] {
-  font-weight: 600;
-  color: var(--aizome-h1);
-}
-
 /* Keep translucent windows opaque */
 body.theme-dark.is-translucent:not(.is-fullscreen) {
-  --titlebar-background: var(--aizome-side);
-  --titlebar-background-focused: var(--aizome-side);
-  --ribbon-background: var(--aizome-side);
-  --ribbon-background-collapsed: var(--aizome-side);
-  --tab-container-background: var(--aizome-side);
-  background-color: var(--aizome-side);
+  --titlebar-background: var(--aizome-desk);
+  --titlebar-background-focused: var(--aizome-desk);
+  --ribbon-background: var(--aizome-desk);
+  --ribbon-background-collapsed: var(--aizome-desk);
+  --tab-container-background: var(--aizome-desk);
+  background-color: var(--aizome-desk);
 }
 body.theme-dark.is-translucent:not(.is-fullscreen) .app-container,
 body.theme-dark.is-translucent:not(.is-fullscreen) .titlebar,
@@ -1257,10 +1436,12 @@ body.theme-dark.is-translucent:not(.is-fullscreen)
   .workspace-split.mod-right-split,
 body.theme-dark.is-translucent:not(.is-fullscreen)
   .workspace-split.mod-sidedock
-  .workspace-leaf,
+  .workspace-tab-header-container {
+  background-color: var(--aizome-desk);
+}
 body.theme-dark.is-translucent:not(.is-fullscreen)
   .workspace-split.mod-sidedock
-  .workspace-tab-header-container,
+  .workspace-leaf,
 body.theme-dark.is-translucent:not(.is-fullscreen) .status-bar {
   background-color: var(--aizome-side);
 }
