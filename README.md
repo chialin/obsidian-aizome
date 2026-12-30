@@ -85,7 +85,7 @@ Each top-level folder is a card with a tinted title and a colored line on top. T
 
 When top-level folders start with 0–4 (`0 Inbox`, `1 Projects`, `2 Areas`, `3 Resources`, `4 Archive`), each gets its own color. Other folders are blue-gray.
 
-On desktop, the sidebars and the note are rounded panels on a dip-dyed gradient. Phones and tablets use solid colors.
+On desktop, the sidebars and the note are rounded panels on a dip-dyed gradient. On phones and tablets, the slide-out sidebars have the gradient.
 
 ## Companion plugins
 
@@ -205,7 +205,7 @@ Its repo also has daily note templates in English and Chinese.
 
 最上層資料夾用 0–4 開頭命名（`0 Inbox`、`1 Projects`、`2 Areas`、`3 Resources`、`4 Archive`）時，各有自己的顏色，其他資料夾是灰藍色。
 
-桌面版的左右側欄和筆記區是圓角面板，底下是藍染漸層。手機和平板用單色。
+桌面版的左右側欄和筆記區是圓角面板，底下是藍染漸層。手機和平板的漸層在滑出的側欄。
 
 ### 搭配的外掛
 

@@ -29,6 +29,8 @@
     #afcadc
   );
   --aizome-gradient-text: #304056;
+  --aizome-drawer-top: #f3f8f9; /* Sidebars on phones and tablets */
+  --aizome-drawer-bottom: #afcadc;
 
   /* Headings H1–H6 */
   --aizome-h1: #1f3a68; /* Deep indigo */
@@ -1009,6 +1011,35 @@ body:not(.is-mobile) .status-bar {
   border-color: var(--aizome-line);
 }
 
+/* Phones and tablets: the slide-out sidebars get the gradient, the note stays a plain color.
+   The ends are flat because Obsidian fades the list into a single color behind the buttons there. */
+.is-mobile .workspace-drawer {
+  --mobile-sidebar-background: var(--aizome-drawer-bottom);
+  --text-muted: var(--aizome-gradient-text);
+  --text-faint: var(--aizome-gradient-text);
+  --nav-heading-color-collapsed: var(--aizome-gradient-text);
+  background: linear-gradient(
+    var(--aizome-drawer-top) 12%,
+    var(--aizome-drawer-bottom) 78%
+  );
+}
+/* The round buttons on tablets are see-through and turn the gradient bright blue */
+.is-tablet .workspace-drawer .workspace-drawer-header-icon.mod-raised {
+  background-color: var(--aizome-card);
+}
+.is-tablet .workspace-drawer .nav-buttons-container {
+  --mobile-sidebar-background: var(--aizome-drawer-top);
+}
+.is-mobile
+  .workspace-drawer
+  :is(
+    .workspace-drawer-inner,
+    .workspace-drawer-active-tab-container,
+    .nav-buttons-container
+  ) {
+  background-color: transparent;
+}
+
 /* =========================================================
    17. Dark mode: nando (a blue leaning toward teal)
    Applied automatically when Obsidian switches to dark mode. Text contrast is at least 4.5:1.
@@ -1040,6 +1071,8 @@ body:not(.is-mobile) .status-bar {
     #112128
   );
   --aizome-gradient-text: #c9c5bb;
+  --aizome-drawer-top: #263e48; /* Sidebars on phones and tablets */
+  --aizome-drawer-bottom: #0d1a20;
 
   /* Headings H1–H6: H1 golden brown, H2 saturated blue, the rest brightened */
   --aizome-h1: #e3b868; /* Golden brown (kincha) */
