@@ -102,7 +102,7 @@ Both work without the theme too. Install them from their GitHub release pages.
 | `/morning` `/evening`                                                          | The six-minute journal, with its questions filled in |
 | `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | A pair of style markers                              |
 
-Obsidian has commands with some of the same names and lists them first, so pick the entry that starts with "Aizome Callouts". To wrap selected text, run the command from a hotkey or the command palette, because typing `/` replaces the selection.
+Obsidian has commands with some of the same names and lists them first, so pick the entry that starts with "Aizome Callouts". To wrap text, select it before you type `/` (version 0.2.0 or later). The menu opens only at the start of a line or after a space; anywhere else, use a hotkey or the command palette.
 
 Its repo also has daily note templates in English and Chinese.
 
@@ -222,7 +222,7 @@ Its repo also has daily note templates in English and Chinese.
 | `/morning` `/evening`                                                          | 6分鐘日記，問題都先填好  |
 | `/bold` `/italic` `/strike` `/highlight` `/inline-code` `/kbd`                 | 一對文字樣式的符號       |
 
-有些指令和 Obsidian 內建的同名，而且內建的排在前面，請選「Aizome Callouts」開頭的那一個。想把選好的文字包起來，要用快捷鍵或命令面板執行，因為直接打 `/` 會蓋掉選取的文字。
+有些指令和 Obsidian 內建的同名，而且內建的排在前面，請選「Aizome Callouts」開頭的那一個。想把文字包起來，先選好再打 `/`（外掛 0.2.0 版起）。選單只在行首或空格後面才會跳出來，其他位置請用快捷鍵或命令面板。
 
 它的 repo 裡另外有中文和英文的每日筆記範本。
 
